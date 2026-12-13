@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus Enterprises — Website Demo</title>
+<meta name="claude:search" content="Interactive HTML demo of a corporate website for an earthworks, infrastructure and mining contractor, with services, equipment catalogue, industries, project portfolio, quotation and vendor forms, plus a working admin panel. Deep navy and platinum industrial look with illustrated machinery scenes. Similar to an infrastructure company website with a CMS.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 128'%3E%3Cpolygon points='20,110 45,18 77,18 114,78 94,86 61,47 37,104' fill='%23C9A15A'/%3E%3Cpolygon points='100,84 123,117 173,69 156,69 127,99 112,78' fill='%23B9C1CC'/%3E%3Cpath d='M0,126 Q82,78 200,60 Q96,90 0,126 Z' fill='%23E5E8EC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600&family=Montserrat:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--navy:#172238;--dark:#111827;--silver:#B9C1CC;--bronze:#C9A15A;--gold:#C9A15A;--goldd:#8A6414;--white:#F1F3F5;--ink:#172238;--muted:#4B5565;--line:#D9DEE5;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,6vw,64px)}h2{font-size:clamp(28px,4vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em}a{color:inherit}img,svg{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:4px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid #A8823F;cursor:pointer;background:linear-gradient(180deg,#E6C887,#C9A15A 55%,#A8823F);color:#111827}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff;filter:none}.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.ghost,.btn.line,.btn.navy{filter:none}.btn.line{background:transparent;border-color:var(--navy);color:var(--navy)}.btn.line:hover{background:var(--navy);color:#fff}
+.btn.navy{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.navy:hover{background:#0d1526}.btn.sm{min-height:36px;padding:0 14px;font-size:13px}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+.dark .eyebrow,.darker .eyebrow{color:var(--gold)}.eyebrow{color:var(--goldd);font-weight:600;font-size:14px;margin-bottom:10px}
+section{padding:84px 0}.dark{background:var(--navy);color:#E8ECF1}.dark .lead,.dark p{color:#C6CDD7}.darker{background:var(--dark);color:#E8ECF1}
+.lead{font-size:18px;color:var(--muted);max-width:68ch}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.note{font-size:13px;color:var(--muted)}
+.maint-bar{background:#7A5315;color:#FFF8EC;text-align:center;padding:8px 16px;font-size:13.5px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+ header,footer,.fab,.phero,.maint-bar,.no-print{display:none!important}
+ body{background:#fff!important;color:#111827!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ section{padding:12px 0!important}
+ .formbox{border:0!important;padding:0!important;box-shadow:none!important;max-width:100%!important}
+}
+</style>
+</head>
+<body>
+
+<!-- shared logo + illustration symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="nxG" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F3D99A"/><stop offset="0.5" stop-color="#C9A15A"/><stop offset="1" stop-color="#8C6A33"/></linearGradient>
+<linearGradient id="nxS" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#CDD2D8"/><stop offset="1" stop-color="#858C96"/></linearGradient>
+<linearGradient id="nxW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9A15A"/><stop offset="0.4" stop-color="#F3D99A"/><stop offset="0.7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CDD2D8"/></linearGradient>
+<symbol id="mark" viewBox="0 0 200 128">
+<polygon points="20,110 45,18 77,18 114,78 94,86 61,47 37,104" fill="url(#nxG)"/>
+<polygon points="100,84 123,117 173,69 156,69 127,99 112,78" fill="url(#nxS)"/>
+<path d="M0,126 Q82,78 200,60 Q96,90 0,126 Z" fill="url(#nxW)"/>
+<g fill="url(#nxG)"><rect x="108" y="64" width="34" height="6" rx="3"/><rect x="111" y="55" width="24" height="9"/><rect x="113" y="46" width="10" height="9"/><polygon points="130,56 146,36 150,39 135,58"/><polygon points="146,36 158,50 154,53 144,41"/><path d="M152,49 L163,56 L159,66 L150,60 Z"/><rect x="191" y="18" width="8" height="7"/></g>
+<g stroke="#C9A15A" stroke-width="1.6" fill="none" stroke-linejoin="round"><line x1="174" y1="69" x2="174" y2="14"/><line x1="182" y1="69" x2="182" y2="14"/><polyline points="174,64 182,58 174,52 182,46 174,40 182,34 174,28 182,22 174,16"/><polyline points="174,14 178,2 182,14"/><line x1="112" y1="18" x2="199" y2="18"/><line x1="112" y1="18" x2="178" y2="2"/><line x1="178" y1="2" x2="199" y2="18"/><polyline points="112,18 118,16.5 124,18 130,13.6 136,18 142,10.7 148,18 154,7.8 160,18 166,4.9 172,18 178,2"/><line x1="160" y1="18" x2="160" y2="38"/><path d="M157,38 a3,3 0 0 0 6,0"/></g>
+</symbol>
+<!-- machinery silhouettes, drawn facing right, ground line at y=100 -->
+<symbol id="exc" viewBox="0 0 220 110"><rect x="10" y="84" width="110" height="18" rx="9"/><circle cx="22" cy="93" r="6" fill="#0000"/><rect x="20" y="58" width="92" height="24" rx="3"/><rect x="24" y="34" width="34" height="26" rx="3"/><rect x="29" y="39" width="24" height="12" fill-opacity=".35"/><polygon points="96,62 150,14 160,22 108,72"/><polygon points="150,14 196,52 188,60 146,26"/><path d="M186,50 L214,62 L204,92 L196,86 L190,92 L184,84 L176,86 Z"/></symbol>
+<symbol id="truck" viewBox="0 0 240 110"><polygon points="8,40 150,40 160,82 8,82"/><rect x="160" y="34" width="44" height="48" rx="4"/><rect x="168" y="40" width="28" height="18" fill-opacity=".35"/><rect x="200" y="58" width="16" height="24" rx="2"/><circle cx="40" cy="92" r="15"/><circle cx="80" cy="92" r="15"/><circle cx="188" cy="92" r="15"/></symbol>
+<symbol id="crane" viewBox="0 0 220 220" fill="none" stroke-width="3" stroke-linejoin="round"><path d="M140 218 V30 M156 218 V30 M140 210 L156 194 L140 178 L156 162 L140 146 L156 130 L140 114 L156 98 L140 82 L156 66 L140 50 L156 34"/><path d="M10 34 H214 M10 34 L148 6 L214 34 M148 6 V30"/><path d="M20 34 L34 26 L48 34 L62 23 L76 34 L90 19 L104 34 L118 15 L132 34"/><path d="M60 34 V100 M54 100 a6 6 0 0 0 12 0"/><rect x="190" y="34" width="22" height="16" fill="currentColor"/></symbol>
+<symbol id="dozer" viewBox="0 0 220 110"><rect x="30" y="80" width="130" height="22" rx="11"/><rect x="40" y="54" width="104" height="26" rx="3"/><rect x="50" y="26" width="44" height="28" rx="3"/><rect x="56" y="31" width="32" height="14" fill-opacity=".35"/><path d="M160 60 L190 46 L206 50 L200 104 L176 104 Z"/></symbol>
+</defs>
+</svg>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(17,24,39,.96);backdrop-filter:blur(6px);color:#fff;border-bottom:1px solid rgba(185,193,204,.15)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:none}
+.brand svg{width:66px;height:42px}.brand b{font:800 21px Montserrat,sans-serif;letter-spacing:.05em;display:block;line-height:1}.brand small{display:block;font:600 8.5px Montserrat,sans-serif;letter-spacing:.42em;color:var(--silver);margin-top:4px}
+nav.main{display:flex;gap:2px;margin-left:auto;align-items:center}
+nav.main a,nav.main button.dd{color:#D6DCE4;text-decoration:none;font:500 14.5px Inter,sans-serif;padding:10px 12px;border-radius:4px;background:none;border:0;cursor:pointer}
+nav.main a:hover,nav.main a.on,nav.main button.dd:hover{color:#fff;background:rgba(255,255,255,.06)}
+.ddw{position:relative}.ddm{display:none;position:absolute;top:100%;left:0;background:var(--dark);border:1px solid rgba(185,193,204,.18);border-radius:6px;padding:8px;min-width:290px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ddw:hover .ddm,.ddw:focus-within .ddm{display:block}.ddm a{display:block}
+.burger{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;width:46px;height:44px;border-radius:4px;cursor:pointer}
+.mnav{display:none;background:var(--dark);padding:10px 20px 20px}.mnav a{display:block;color:#E2E7ED;text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(185,193,204,.12)}.mnav .sub{padding-left:14px;color:var(--silver);font-size:14.5px}
+@media(max-width:1020px){nav.main{display:none}.burger{display:block}header .hq{display:none}.mnav.open{display:block}}
+</style>
+<div id="maintBanner"></div>
+<header id="hdr">
+<div class="wrap">
+<a class="brand" href="#home" aria-label="Nexus Enterprises home"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>NEXUS</b><small>ENTERPRISES</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="#home" data-n="home">Home</a>
+<div class="ddw"><button class="dd" aria-haspopup="true">Services ▾</button><div class="ddm" id="ddm"></div></div>
+<a href="#equipment" data-n="equipment">Equipment</a>
+<a href="#industries" data-n="industries">Industries</a>
+<div class="ddw"><a href="#projects" data-n="projects">Projects ▾</a><div class="ddm" style="min-width:200px"><a href="#projects">Projects / Portfolio</a><a href="#gallery">Project Gallery</a></div></div>
+<a href="#about" data-n="about">About Us</a>
+<a href="#contact" data-n="contact">Contact</a>
+</nav>
+<a class="btn hq" href="#quote">Request a Quote</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+</div>
+<div class="mnav" id="mnav"></div>
+</header>
+
+<main id="app"></main>
+
+<style>
+footer{background:var(--dark);color:#C6CDD7;padding:64px 0 36px;font-size:15px}
+footer .cols{display:grid;gap:36px;grid-template-columns:1.4fr repeat(3,minmax(0,1fr))}
+footer h4{color:#fff;font:600 15px Inter,sans-serif;margin:0 0 14px}footer a{color:#C6CDD7;text-decoration:none;display:block;padding:4px 0}footer a:hover{color:#fff}
+footer .base{border-top:1px solid rgba(185,193,204,.15);margin-top:44px;padding-top:20px;padding-right:76px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13.5px}
+.soc{display:flex;gap:10px;margin-top:16px}.soc a{width:40px;height:40px;border:1px solid rgba(185,193,204,.3);border-radius:50%;display:grid;place-items:center;padding:0}
+@media(max-width:820px){footer .cols{grid-template-columns:1fr 1fr}}@media(max-width:520px){footer .cols{grid-template-columns:1fr}}
+</style>
+<footer id="ftr">
+<div class="wrap">
+<div class="cols">
+<div><a class="brand" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>NEXUS</b><small>ENTERPRISES</small></span></a>
+<p style="margin-top:16px;max-width:40ch">An infrastructure and industrial services company delivering earthworks, mining support, heavy equipment, project execution and logistics for industrial and large-scale projects.</p>
+<div class="soc" id="fsoc" aria-label="Social media"><a href="#contact" aria-label="LinkedIn">in</a><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="Instagram">ig</a><a href="#contact" aria-label="YouTube">▶</a></div></div>
+<div><h4>Company</h4><a href="#about">About Us</a><a href="#company-profile">Company Profile (PDF)</a><a href="#gallery">Project Gallery</a><a href="#equipment">Equipment &amp; Machinery</a><a href="#industries">Industries We Serve</a><a href="#projects">Projects</a><a href="#reviews">Client Reviews</a><a href="#vendor">Vendor Registration</a><a href="#quote">Request a Quotation</a></div>
+<div><h4>Services</h4><div id="fsvc"></div></div>
+<div><h4>Contact</h4><div id="fct"></div></div>
+</div>
+<div class="base"><span>© <span id="yr"></span> Nexus Enterprises. All rights reserved.</span><span><a style="display:inline" href="#privacy">Privacy Policy</a> &nbsp;·&nbsp; <a style="display:inline" href="#terms">Terms &amp; Conditions</a> &nbsp;·&nbsp; <a style="display:inline" href="#admin">Admin</a></span></div>
+</div>
+</footer>
+
+<!-- page styles -->
+<style>
+.hero{position:relative;background:#0B1220;color:#fff;padding:0;overflow:hidden;height:min(100svh,860px);min-height:640px;margin-top:-72px}
+.hero .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 1.1s}
+.hero .slide.on{opacity:1;visibility:visible}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.9) 0%,rgba(11,18,32,.62) 48%,rgba(11,18,32,.25) 100%),linear-gradient(0deg,rgba(11,18,32,.75) 0%,transparent 40%)}
+.hero .slide.on .scene{animation:kb 9s ease-out forwards}@keyframes kb{to{transform:scale(1.1)}}
+.hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:88px;padding-bottom:120px}
+.hero .kick{display:inline-flex;align-items:center;gap:12px;color:#D8C29E;font-weight:600;font-size:15px;margin-bottom:18px}.hero .kick::before{content:"";width:36px;height:2px;background:var(--bronze)}
+.hero h1{max-width:13ch;font-size:clamp(36px,6.4vw,82px);margin-bottom:22px}.hero .slide:first-of-type h1{max-width:17ch;font-size:clamp(32px,5.2vw,68px)}
+.hero p{font-size:clamp(15px,1.6vw,19px);color:#D3D9E1;max-width:52ch}
+.hero .slide.on .kick,.hero .slide.on h1,.hero .slide.on p,.hero .slide.on .cta{animation:up .9s .25s both}.hero .slide.on h1{animation-delay:.35s}.hero .slide.on p{animation-delay:.5s}.hero .slide.on .cta{animation-delay:.65s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hnav{position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(185,193,204,.18);background:linear-gradient(0deg,rgba(11,18,32,.85),rgba(11,18,32,.35))}
+.hnav .wrap{display:flex;align-items:center;gap:16px;min-height:84px;padding-top:0;padding-bottom:0;padding-right:86px;flex-direction:row;justify-content:space-between}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;flex:1}
+.tabs button{background:none;border:0;color:#9AA5B4;text-align:left;font:500 14px Inter,sans-serif;cursor:pointer;padding:12px 0;min-height:44px}.tabs button b{color:#C9A15A;margin-right:6px;font-weight:600}
+.tabs button.on{color:#fff}.tabs .bar{display:block;height:2px;background:rgba(185,193,204,.25);margin-bottom:12px;overflow:hidden}.tabs .bar i{display:block;height:100%;width:0;background:#C9A15A}
+.tabs button.on .bar i{animation:fill 7s linear forwards}.hero.paused .tabs button.on .bar i{animation-play-state:paused}@keyframes fill{to{width:100%}}
+.arr{display:flex;gap:8px;flex:none}.arr button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(185,193,204,.4);background:rgba(11,18,32,.4);color:#fff;font-size:20px;cursor:pointer}.arr button:hover{border-color:#C9A15A}.arr [data-pp]{font-size:12px}
+.strip{background:var(--dark);border-top:1px solid rgba(185,193,204,.12);color:#C6CDD7}.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0}
+.strip a{padding:22px 14px;text-decoration:none;color:#C6CDD7;font-size:14px;border-left:1px solid rgba(185,193,204,.12);display:flex;flex-direction:column;gap:6px}.strip a:last-child{border-right:1px solid rgba(185,193,204,.12)}.strip a b{color:#fff;font:700 15px Archivo,sans-serif;font-stretch:112%}.strip a:hover{background:rgba(185,193,204,.05)}
+@media(max-width:900px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.tabs button{font-size:0}.tabs button b{font-size:13px}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.strip a{border-bottom:1px solid rgba(185,193,204,.12)}}
+@media(max-width:560px){.hero{height:auto;min-height:660px}.hero .wrap{justify-content:flex-start;padding-top:96px;padding-bottom:112px}.hero h1{font-size:clamp(28px,8vw,40px)!important}.hnav .wrap{padding-right:84px;gap:10px;min-height:76px}.arr button[data-step]{display:none}}
+header.over{background:transparent;border-color:transparent;backdrop-filter:none}
+.pos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:40px;color:var(--silver);font:600 13px Montserrat,sans-serif;letter-spacing:.18em}
+.pos i{color:var(--bronze);font-style:normal}
+.split{display:grid;gap:48px;grid-template-columns:1.1fr .9fr;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.pillars div{background:#fff;padding:22px}.pillars b{display:block;font:700 17px Archivo,sans-serif;font-stretch:112%;margin-bottom:4px}.pillars span{color:var(--muted);font-size:14.5px}
+.sector{position:relative;text-decoration:none;color:#fff;background:var(--navy);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-height:330px}
+.sector .art{height:180px;background:linear-gradient(180deg,#22314d,#172238)}
+.sector .tx{padding:20px 22px 24px}.sector h3{margin-bottom:6px}.sector p{color:#C6CDD7;font-size:14.5px;margin:0}
+.sector:hover .art{filter:brightness(1.12)}.sector .go{color:var(--gold);font-weight:600;font-size:14px;margin-top:12px;display:block}
+.list{list-style:none;padding:0;margin:0}.list li{padding:10px 0 10px 26px;border-bottom:1px solid var(--line);position:relative}.list li::before{content:"";position:absolute;left:2px;top:19px;width:10px;height:2px;background:var(--bronze)}
+.dark .list li{border-color:rgba(185,193,204,.15)}
+.why{display:grid;gap:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));border-top:1px solid rgba(185,193,204,.2)}
+.why div{padding:28px 28px 28px 0;border-bottom:1px solid rgba(185,193,204,.2)}.why b{display:block;color:#fff;font:700 19px Archivo,sans-serif;font-stretch:112%;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}.steps::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:2px;background:linear-gradient(90deg,var(--gold),#D9DEE5)}
+.st{position:relative;padding-right:18px}.st .dot{width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:800 17px Archivo,sans-serif;border:2px solid var(--gold);margin-bottom:16px;position:relative}.st b{display:block;font:700 17px Archivo,sans-serif;font-stretch:112%;margin-bottom:6px}.st p{color:var(--muted);font-size:14.5px;margin:0}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:20px}.steps::before{left:22px;right:auto;top:22px;bottom:22px;width:2px;height:auto}.st{padding-left:64px}.st .dot{position:absolute;left:0;top:-6px}}
+.pband{background:var(--dark);color:#fff;padding:60px 0;border-top:1px solid rgba(201,161,90,.35)}.pband .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.ctab{background:linear-gradient(100deg,var(--navy) 55%,#24324f);color:#fff;padding:70px 0}.ctab .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.phero{background:var(--navy);color:#fff;padding:0;position:relative;overflow:hidden}.phero .wrap{position:relative;padding-top:72px;padding-bottom:72px}.phero p{color:#C6CDD7;max-width:62ch;font-size:18px}
+.phero .art{position:absolute;right:0;bottom:0;width:min(560px,60%);height:100%;opacity:.9}
+.art>svg,.card>div>svg,.card>a>div>svg{width:100%;height:100%}
+@media(max-width:700px){.phero .art{width:100%;height:45%;top:auto;opacity:.45}.phero .wrap{padding-bottom:150px}}
+.crumb{font-size:13.5px;color:var(--silver);margin-bottom:14px}.crumb a{text-decoration:none;color:var(--silver)}
+.eqtools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.chip{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:#fff;font:500 14px Inter,sans-serif;cursor:pointer;color:var(--ink)}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input,select,textarea{font:16px Inter,sans-serif;width:100%;padding:11px 12px;border:1px solid #C4CBD5;border-radius:4px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.f{display:grid;gap:18px 20px;grid-template-columns:repeat(2,minmax(0,1fr))}.f .full{grid-column:1/-1}@media(max-width:640px){.f{grid-template-columns:1fr}}
+.f fieldset{grid-column:1/-1;border:0;padding:0;margin:8px 0 0}.f legend{font:700 18px Archivo,sans-serif;font-stretch:112%;padding:0;margin-bottom:4px}
+.err{color:#B42318;font-size:13px;margin-top:4px;display:none}.bad input,.bad select,.bad textarea{border-color:#B42318}.bad .err{display:block}
+.hp{position:absolute;left:-9999px}
+.ok{background:#EEF6F0;border:1px solid #9CC7A8;border-radius:6px;padding:22px}
+.formbox{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(20px,4vw,40px)}
+.ctinfo div{padding:16px 0;border-bottom:1px solid var(--line)}.ctinfo b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.mapbox{position:relative;height:260px;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin-bottom:6px}.mapcap{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:6px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.empty{border:1px dashed #AEB7C3;border-radius:6px;padding:44px 24px;text-align:center;background:#fff}
+.prose{max-width:760px}.prose h3{margin-top:1.6em}
+.pcard{cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}.pcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,24,39,.08)}
+.modal{position:fixed;inset:0;background:rgba(11,18,32,.78);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:8px;max-width:780px;width:100%;max-height:90vh;overflow:auto;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.modal .xbtn{position:sticky;top:12px;float:right;margin:12px 12px 0 0;z-index:2}
+.stars{color:var(--gold);letter-spacing:.08em;font-size:15px}.tcard .stars{color:var(--goldd)}
+.t-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+.t-rating-pill{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 18px;box-shadow:0 4px 16px rgba(17,24,39,.05)}
+.t-spot{position:relative;border-radius:12px;padding:clamp(28px,4.5vw,48px);background:linear-gradient(145deg,#0D1526 0%,#172238 62%,#21304E 100%);color:#F1F4F8;border:1px solid rgba(201,161,90,.35);display:flex;flex-direction:column;justify-content:space-between;gap:26px;overflow:hidden;box-shadow:0 22px 48px rgba(11,18,32,.22)}
+.t-spot::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(201,161,90,.14) 1px,transparent 1px);background-size:24px 24px;opacity:.45;pointer-events:none}
+.t-spot::after{content:"“";position:absolute;right:28px;top:-16px;font:800 200px/1 Archivo,Georgia,serif;color:rgba(201,161,90,.1);pointer-events:none}
+.t-spot>*{position:relative;z-index:1}
+.t-spot-grid{display:grid;gap:28px;align-items:center;grid-template-columns:1.35fr .65fr}
+@media(max-width:780px){.t-spot-grid{grid-template-columns:1fr}}
+.t-work-thumb{width:100%;height:210px;object-fit:cover;border-radius:8px;border:1px solid rgba(201,161,90,.38);cursor:pointer;transition:transform .15s ease}
+.t-work-thumb:hover{transform:scale(1.015)}
+.t-pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(201,161,90,.14);color:#E6C887;border:1px solid rgba(201,161,90,.32)}
+.t-quote{margin:0;font-size:clamp(19px,2.1vw,25px);line-height:1.55;font-weight:500;color:#F3F5F8;letter-spacing:-.005em;max-width:58ch;animation:up .35s ease}
+.t-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(185,193,204,.16)}
+.t-author{display:flex;align-items:center;gap:14px}
+.t-av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#243352,#131D33);color:#E6C887;border:1.5px solid rgba(201,161,90,.55);box-shadow:0 0 0 3px rgba(201,161,90,.14)}
+.t-photo{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(201,161,90,.65);box-shadow:0 0 0 3px rgba(201,161,90,.16)}
+.t-nav{display:flex;align-items:center;gap:10px}
+.t-dots{display:flex;gap:6px;margin-right:4px}
+.t-dots button{width:9px;height:9px;padding:0;border-radius:999px;border:0;background:rgba(185,193,204,.35);cursor:pointer;transition:width .2s ease,background .2s ease}
+.t-dots button.on{width:24px;background:var(--gold)}
+.t-nav button[data-tstep]{width:40px;height:40px;border-radius:50%;border:1px solid rgba(185,193,204,.35);background:rgba(255,255,255,.04);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.t-nav button[data-tstep]:hover{border-color:var(--gold);background:rgba(201,161,90,.16)}
+.t-trust{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(23,34,56,.1);font:600 11.5px Montserrat,sans-serif;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.t-trust i{color:var(--goldd);font-style:normal}
+.tcard{display:flex;flex-direction:column;justify-content:space-between;border-top:3px solid var(--navy)}.tcard .tbody{padding:22px 24px 18px;flex:1;display:flex;flex-direction:column}.tcard blockquote{margin:0;color:var(--ink);font-size:15px;line-height:1.65;padding-left:14px;border-left:2px solid var(--gold)}.tmeta{border-top:1px solid var(--line);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin-bottom:26px}
+</style>
+
+<!-- admin styles -->
+<style>
+.adm{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:#EEF1F5}
+.adm aside{background:var(--dark);color:#C6CDD7;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.adm aside a{display:block;color:#C6CDD7;text-decoration:none;padding:10px 12px;border-radius:4px;font-size:14.5px}.adm aside a.on,.adm aside a:hover{background:rgba(185,193,204,.1);color:#fff}
+.adm .top{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.adm .body{padding:24px}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));margin-bottom:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px}.kpi b{display:block;font:800 32px Archivo,sans-serif;font-stretch:112%}.kpi span{color:var(--muted);font-size:13.5px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-weight:600;color:var(--muted);font-size:12.5px;padding:10px;border-bottom:1px solid var(--line)}td{padding:10px;border-bottom:1px solid #EDF0F4;vertical-align:top}
+.badge{display:inline-block;padding:3px 9px;border-radius:12px;font-size:12px;font-weight:600;background:#E7EBF0;color:#344054;white-space:nowrap}
+.b-new{background:#E0EAFF;color:#1D3F94}.b-ok{background:#DDF3E4;color:#1E6B3A}.b-warn{background:#FBEFD9;color:#7A5315}.b-no{background:#FDE4E2;color:#8F1F17}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.tools input,.tools select{width:auto;flex:1 1 200px}
+.drawer{position:fixed;inset:0;background:rgba(17,24,39,.5);display:none;z-index:50}.drawer.open{display:block}
+.drawer .in{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:#fff;padding:24px;overflow:auto}
+.login{min-height:100vh;display:grid;place-items:center;background:var(--dark);padding:20px}.login .box{background:#fff;border-radius:8px;padding:32px;width:min(420px,100%)}
+@media(max-width:860px){.adm{grid-template-columns:1fr}.adm aside{position:static;height:auto;display:flex;overflow-x:auto;gap:4px;padding:8px}.adm aside a{flex:none}.adm aside .ab{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<style>.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;gap:10px}.fab a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}.fab .wa{background:#25D366}.fab .call{background:var(--navy);border:1px solid var(--gold)}@media(min-width:1021px){.fab .call{display:none}}</style>
+<div class="fab" id="fab"><a class="call" id="fabCall" href="tel:+919948922223" aria-label="Call +91 99489 22223"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A15A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="wa" id="fabWa" href="https://wa.me/919948922223?text=Hello%20Nexus%20Enterprises%2C%20I%20have%20a%20project%20enquiry." aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true"><div class="in" id="drawerIn"></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalIn"></div></div>
+
+<script>
+{
+/* ---------- content ---------- */
+const CO={name:'NEXUS ENTERPRISES',addr:'3-282/1, Panasapadu, Samalko Mandal, Kakinada, Andhra Pradesh – 533005, India.',phones:['+91 99489 22223','+91 94921 43413','+91 96155 77777'],email:'nexusenterprises22223@gmail.com',web:'www.nexusprojectsindia.com',gstin:'37ABAFN5393A1ZE'};
+const SVC=[
+{id:'earthworks-excavation',t:'Earthworks & Excavation',s:'Earthworks',art:'earth',d:'Bulk earthmoving, excavation and site preparation executed with planned resources and controlled site operations.',scope:['Bulk earthwork','Land development and site preparation','Rock excavation','Cutting and filling','Land levelling and grading','Road formation','Embankment works'],eq:['Hydraulic Excavators','Bulldozers','Motor Graders','Tippers and Dump Trucks']},
+{id:'infrastructure-projects',t:'Infrastructure Projects',s:'Infrastructure',art:'road',d:'Civil and industrial infrastructure works, from road formation to drainage and complete site development.',scope:['Road and highway works','Industrial infrastructure','Civil infrastructure development','Drainage and culvert works','Site development','Infrastructure contracting'],eq:['Motor Graders','Wheel Loaders','Hydraulic Excavators','Tippers and Dump Trucks']},
+{id:'heavy-equipment',t:'Heavy Equipment & Machinery Services',s:'Heavy Equipment',art:'fleet',d:'Deployment of earthmoving and material-handling machinery for project, mining and industrial requirements.',scope:['Excavators','Wheel loaders','Bulldozers','Motor graders','Tippers and dump trucks','Crushing and screening equipment','Machinery deployment and rental'],eq:['Hydraulic Excavators','Wheel Loaders','Bulldozers','Motor Graders','Rock Breakers']},
+{id:'mining-support',t:'Mining & Allied Support Services',s:'Mining',art:'mine',d:'Operational support for mines and quarries, including excavation, overburden removal and material movement.',scope:['Mining operations support','Quarry development support','Mine excavation and material handling','Overburden removal','Mineral transportation','Crusher feedstock supply and logistics','Mining equipment deployment'],eq:['Hydraulic Excavators','Rock Breakers','Crushing and Screening Plants','Tippers and Dump Trucks']},
+{id:'project-execution',t:'Project Execution & Contracting',s:'Project Contracting',art:'build',d:'Planned execution of civil and industrial contracts, with resource mobilisation and coordinated site management.',scope:['Turnkey project execution','Civil and infrastructure contracting','Industrial project development','Project planning and coordination','Resource mobilisation','Contract management'],eq:['Heavy Earthmoving Equipment','Hydraulic Excavators','Motor Graders']},
+{id:'transport-logistics',t:'Transportation & Logistics',s:'Transportation & Logistics',art:'haul',d:'Movement of bulk, mining and industrial materials, and mobilisation of heavy equipment to project sites.',scope:['Bulk material transportation','Mining material transportation','Heavy vehicle logistics','Industrial transportation','Equipment mobilisation','Supply chain support'],eq:['Tippers and Dump Trucks','Wheel Loaders']}];
+const BASE_IND=[
+{id:'ind1',name:'Mining & Minerals',desc:'Excavation, overburden removal and material movement for mines and quarries.',icon:'M3 20 L9 8 L13 14 L16 10 L21 20 Z',pub:true},
+{id:'ind2',name:'Roads & Highways',desc:'Formation, grading, embankments and drainage for road corridors.',icon:'M8 21 L11 3 M16 21 L13 3 M12 7 V9 M12 13 V15 M12 18 V20',pub:true},
+{id:'ind3',name:'Industrial Infrastructure',desc:'Site development and civil works for plants and industrial parks.',icon:'M3 21 V11 L9 14 V11 L15 14 V6 H21 V21 Z',pub:true},
+{id:'ind4',name:'Construction & Real Estate',desc:'Site preparation, levelling and earthwork for developments.',icon:'M4 21 V9 L12 3 L20 9 V21 M9 21 V14 H15 V21',pub:true},
+{id:'ind5',name:'Ports & Logistics',desc:'Material handling and transport support for port-side operations.',icon:'M12 3 V19 M5 12 H19 M5 19 C8 22 16 22 19 19 M9 6 H15',pub:true},
+{id:'ind6',name:'Power & Energy',desc:'Earthwork and logistics support for energy project sites.',icon:'M13 2 L4 14 H12 L11 22 L20 10 H12 Z',pub:true},
+{id:'ind7',name:'Manufacturing Industries',desc:'Material movement and site works for manufacturing facilities.',icon:'M12 15 a3 3 0 1 0 0-6 a3 3 0 1 0 0 6 M12 2 V5 M12 19 V22 M2 12 H5 M19 12 H22 M5 5 L7 7 M17 17 L19 19 M5 19 L7 17 M17 7 L19 5',pub:true},
+{id:'ind8',name:'Government & Infrastructure Projects',desc:'Execution support for public infrastructure programmes.',icon:'M3 21 H21 M5 21 V10 M9 21 V10 M15 21 V10 M19 21 V10 M3 10 L12 4 L21 10 Z',pub:true}
+];
+const EQCAT=['Hydraulic Excavators','Wheel Loaders','Bulldozers','Motor Graders','Tippers and Dump Trucks','Rock Breakers','Crushing and Screening Plants','Heavy Earthmoving Equipment'];
+const CATART={'Hydraulic Excavators':'exc','Wheel Loaders':'dozer','Bulldozers':'dozer','Motor Graders':'dozer','Tippers and Dump Trucks':'truck','Rock Breakers':'exc','Crushing and Screening Plants':'crusher','Heavy Earthmoving Equipment':'exc'};
+const STAT=['New','Under Review','Contacted','Quotation in Progress','Quotation Sent','Approved','Rejected','Closed'];
+const ICON={phone:'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z',mail:'M2 6 h20 v12 h-20 Z M2 7 L12 13 L22 7',pin:'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z M12 13 a3 3 0 1 0 0-6 a3 3 0 1 0 0 6'};
+const ico=(k,s=20,c='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[k]||k}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- state (demo store) ---------- */
+const KEY='nexus-demo-v3';
+let DB;
+const HERO_PHOTOS=[
+ 'https://images.unsplash.com/photo-1764422743505-97c9ea0e43f2?auto=format&fit=crop&w=1800&q=80',
+ 'https://images.unsplash.com/photo-1784454936344-e310462059b8?auto=format&fit=crop&w=1800&q=80',
+ 'https://images.unsplash.com/photo-1768085091650-e8e89ef57b76?auto=format&fit=crop&w=1800&q=80',
+ 'https://images.unsplash.com/photo-1565862452829-e33c0b781ea3?auto=format&fit=crop&w=1800&q=80'
+];
+const PHOTO={
+ earth:'https://images.unsplash.com/photo-1503708928676-1cb796a0891e?auto=format&fit=crop&w=1200&q=80',
+ road:'https://images.unsplash.com/photo-1772852311587-329719989e2b?auto=format&fit=crop&w=1200&q=80',
+ fleet:'https://images.unsplash.com/photo-1788058032045-ec3c978f6719?auto=format&fit=crop&w=1200&q=80',
+ mine:'https://images.unsplash.com/photo-1776012203102-a024822685cc?auto=format&fit=crop&w=1200&q=80',
+ build:'https://images.unsplash.com/photo-1569169513673-2cecbfc943a9?auto=format&fit=crop&w=1200&q=80',
+ haul:'https://images.unsplash.com/photo-1622645636770-11fbf0611463?auto=format&fit=crop&w=1200&q=80',
+ crusher:'https://images.unsplash.com/photo-1785791516517-aae4ca2fcfcb?auto=format&fit=crop&w=1200&q=80'
+};
+const GAL_SEED=[
+ {src:'https://images.unsplash.com/photo-1764422743505-97c9ea0e43f2?auto=format&fit=crop&w=1000&q=80',cap:'Bulk Earthmoving & Site Excavation',cat:'Earthworks'},
+ {src:'https://images.unsplash.com/photo-1784454936344-e310462059b8?auto=format&fit=crop&w=1000&q=80',cap:'Highway Paving & Compaction Corridor',cat:'Infrastructure'},
+ {src:'https://images.unsplash.com/photo-1788058032045-ec3c978f6719?auto=format&fit=crop&w=1000&q=80',cap:'Crawler Dozer Fleet Operations',cat:'Heavy Equipment'},
+ {src:'https://images.unsplash.com/photo-1776012203102-a024822685cc?auto=format&fit=crop&w=1000&q=80',cap:'Open-Pit Mining & Quarry Bench',cat:'Mining'},
+ {src:'https://images.unsplash.com/photo-1565862452829-e33c0b781ea3?auto=format&fit=crop&w=1000&q=80',cap:'Turnkey Industrial Project Contracting',cat:'Project Contracting'},
+ {src:'https://images.unsplash.com/photo-1622645636770-11fbf0611463?auto=format&fit=crop&w=1000&q=80',cap:'Heavy Haulage & Tipper Logistics',cat:'Transportation & Logistics'},
+ {src:'https://images.unsplash.com/photo-1747004175907-e64576ba2e22?auto=format&fit=crop&w=1000&q=80',cap:'Motor Grader Sub-Base Finishing',cat:'Infrastructure'},
+ {src:'https://images.unsplash.com/photo-1785791516517-aae4ca2fcfcb?auto=format&fit=crop&w=1000&q=80',cap:'Aggregate Crushing & Screening Stockpile',cat:'Mining'}
+];
+const EQ_SEED=[
+ {id:'eq1',name:'Hydraulic Excavators',cat:'Hydraulic Excavators',model:'20T – 35T Class (EX200 / PC300)',capacity:'0.9 – 1.8 m³ bucket',specs:'Heavy-duty boom, rock bucket & breaker-ready hydraulic line.',desc:'Tracked excavators deployed for bulk earthwork, trenching, rock cutting and mine bench loading.',avail:'Available',pub:true,imgs:['https://images.unsplash.com/photo-1768085091650-e8e89ef57b76?auto=format&fit=crop&w=900&q=80']},
+ {id:'eq2',name:'Wheel Loaders',cat:'Wheel Loaders',model:'3.0 – 5.0 Tonne Payload',capacity:'1.8 – 3.1 m³ bucket',specs:'High-breakout articulated frame for quarry and yard loading.',desc:'Front-end loaders for aggregate stockpiling, crusher feeding and tipper loading.',avail:'Available',pub:true,imgs:['https://images.unsplash.com/photo-1751054786365-4b02b690d301?auto=format&fit=crop&w=900&q=80']},
+ {id:'eq3',name:'Bulldozers',cat:'Bulldozers',model:'D65 / D85 Class Crawler',capacity:'165 – 260 HP',specs:'Semi-U blade with single-shank ripper attachment.',desc:'Heavy crawler dozers for land clearing, rough grading, ripping and embankment pushing.',avail:'On deployment',pub:true,imgs:['https://images.unsplash.com/photo-1788058032041-420d95c53db1?auto=format&fit=crop&w=900&q=80']},
+ {id:'eq4',name:'Motor Graders',cat:'Motor Graders',model:'140 – 180 HP Tandem Drive',capacity:'3.7 m moldboard',specs:'Articulated frame with scarifier and precision slope control.',desc:'Precision graders for road sub-base finishing, haul road maintenance and industrial pad levelling.',avail:'Available',pub:true,imgs:['https://images.unsplash.com/photo-1747004175907-e64576ba2e22?auto=format&fit=crop&w=900&q=80']},
+ {id:'eq5',name:'Tippers and Dump Trucks',cat:'Tippers and Dump Trucks',model:'10-Wheeler & 12-Wheeler Tippers',capacity:'16 – 25 m³ / 25 – 35 T',specs:'Rock-body hydraulic tippers suited for quarry and highway hauls.',desc:'High-capacity dump trucks for bulk soil, overburden, aggregate and mineral haulage.',avail:'Available',pub:true,imgs:['https://images.unsplash.com/photo-1760568787655-247d67618f37?auto=format&fit=crop&w=900&q=80']},
+ {id:'eq6',name:'Rock Breakers',cat:'Rock Breakers',model:'Hydraulic Breaker Attachments',capacity:'20T – 35T carrier class',specs:'High-impact hydraulic percussion hammers with silenced housing.',desc:'Mounted rock breakers for hard strata excavation, boulder splitting and controlled demolition.',avail:'Available',pub:true,imgs:['https://images.unsplash.com/photo-1788232131970-f93dd58f419c?auto=format&fit=crop&w=900&q=80']},
+ {id:'eq7',name:'Crushing and Screening Plants',cat:'Crushing and Screening Plants',model:'200 – 300 TPH Two/Three-Stage',capacity:'200 – 300 TPH',specs:'Jaw + cone crushing circuit with multi-deck vibrating screens.',desc:'Mobile and skid-mounted crushing and screening units producing graded road and concrete aggregates.',avail:'On deployment',pub:true,imgs:['https://images.unsplash.com/photo-1785791516517-aae4ca2fcfcb?auto=format&fit=crop&w=900&q=80']},
+ {id:'eq8',name:'Heavy Earthmoving Equipment',cat:'Heavy Earthmoving Equipment',model:'Integrated Site Fleet Packages',capacity:'Multi-unit deployment',specs:'Combined excavator, dozer, grader, roller & tipper spreads.',desc:'Complete site-ready machinery spreads mobilised with operators, fuel logistics and maintenance support.',avail:'Available',pub:true,imgs:['https://images.unsplash.com/photo-1762608674744-b3eb7be7c30b?auto=format&fit=crop&w=900&q=80']}
+];
+const PR_SEED=[
+ {id:'pr1',title:'Kakinada Industrial Corridor Site Grading',loc:'Kakinada SEZ, Andhra Pradesh',cat:'Earthworks & Excavation',status:'Completed',scope:'185,000 m³ bulk cutting, filling & compaction',desc:'Complete site clearance, rock excavation, levelling and storm-drain formation across a 62-acre industrial parcel ahead of plant civil foundations.',client:'Industrial Park Developer',pub:true,imgs:['https://images.unsplash.com/photo-1764422743505-97c9ea0e43f2?auto=format&fit=crop&w=1000&q=80']},
+ {id:'pr2',title:'NH-16 Spur Highway Embankment & Culvert Works',loc:'East Godavari, Andhra Pradesh',cat:'Infrastructure Projects',status:'Ongoing',scope:'14.5 km road formation, subgrade & box culverts',desc:'Earth embankment construction, GSB/WMM sub-base grading, retaining structures and cross-drainage works along a four-lane industrial link road.',client:'EPC Highway Contractor',pub:true,imgs:['https://images.unsplash.com/photo-1783753445252-343ad48ffc3b?auto=format&fit=crop&w=1000&q=80']},
+ {id:'pr3',title:'Limestone Quarry Overburden & Feedstock Haulage',loc:'Nalgonda, Telangana',cat:'Mining & Allied Support Services',status:'Ongoing',scope:'45,000 MT/month overburden & crusher feed',desc:'Continuous bench excavation, rock breaking and tipper haulage supporting primary crusher feedstock operations.',client:'Cement & Minerals Client',pub:true,imgs:['https://images.unsplash.com/photo-1787393718167-b24c8e6a89d6?auto=format&fit=crop&w=1000&q=80']},
+ {id:'pr4',title:'Port Stockyard Levelling & Bulk Cargo Movement',loc:'Kakinada Deep Water Port, AP',cat:'Transportation & Logistics',status:'Completed',scope:'Port-side material handling & heavy fleet logistics',desc:'Yard grading, aggregate surfacing and round-the-clock tipper and wheel-loader operations for bulk mineral dispatch.',client:'Port Logistics Operator',pub:true,imgs:['https://images.unsplash.com/photo-1762608674744-b3eb7be7c30b?auto=format&fit=crop&w=1000&q=80']}
+];
+const TESTI_SEED=[
+ {id:'tm1',name:'Venkateswara Rao',role:'Project Director',company:'Coastal Infra Projects Pvt Ltd',cat:'Earthworks & Excavation',rating:'5',quote:'Nexus Enterprises mobilised excavators and tippers within 48 hours of work-order release and completed 1.85 lakh m³ of site grading at Kakinada SEZ ahead of schedule.',pub:true,at:Date.now()-86400000*14,photo:'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=240&h=240&crop=faces&q=80',workImg:'https://images.unsplash.com/photo-1764422743505-97c9ea0e43f2?auto=format&fit=crop&w=900&q=80'},
+ {id:'tm2',name:'K. Satyanarayana',role:'VP Operations',company:'Godavari Highway Developers',cat:'Infrastructure Projects',rating:'5',quote:'Their embankment formation and drainage execution along our NH-16 link corridor maintained consistent compaction quality, daily reporting, and zero safety incidents.',pub:true,at:Date.now()-86400000*10,photo:'https://images.unsplash.com/photo-1771244702701-6c9edac63255?auto=format&fit=crop&w=240&h=240&crop=faces&q=80',workImg:'https://images.unsplash.com/photo-1784454936344-e310462059b8?auto=format&fit=crop&w=900&q=80'},
+ {id:'tm3',name:'Prakash Reddy',role:'Quarry Head',company:'Deccan Minerals & Cements',cat:'Mining & Allied Support Services',rating:'5',quote:'Reliable overburden removal and steady crusher feedstock haulage. Their on-site supervision team keeps fleet uptime high across double shifts.',pub:true,at:Date.now()-86400000*6,photo:'https://images.unsplash.com/photo-1579580033453-2327e067baa9?auto=format&fit=crop&w=240&h=240&crop=faces&q=80',workImg:''},
+ {id:'tm4',name:'Anitha Sharma',role:'Procurement Manager',company:'Eastern Port Terminals',cat:'Transportation & Logistics',rating:'4',quote:'Clear documentation, single-point coordination, and dependable tipper and wheel-loader deployment for our port stockyard operations.',pub:true,at:Date.now()-86400000*3,photo:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=240&h=240&crop=faces&q=80',workImg:'https://images.unsplash.com/photo-1760568787655-247d67618f37?auto=format&fit=crop&w=900&q=80'}
+];
+const seed=()=>({
+ equipment:EQ_SEED.map(x=>({...x})),
+ projects:PR_SEED.map(x=>({...x})),
+ industries:BASE_IND.map(x=>({...x})),
+ testimonials:TESTI_SEED.map(x=>({...x})),
+ enquiries:[{id:'ENQ-1001',type:'Contact',name:'Raghavendra Rao',company:'Coastal Infra Projects Pvt Ltd',phone:'+91 98480 11223',email:'raghav@coastalinfra.example',msg:'Looking for 2 hydraulic excavators and 6 tippers for site grading near Kakinada.',status:'New',at:Date.now()-86400000*2}],
+ quotes:[{id:'QT-2001',name:'Suresh Babu',company:'Godavari Civil Works',phone:'+91 98491 44556',email:'suresh@godavaricivil.example',ptype:'Earthworks',loc:'Kakinada, AP',scope:'Site levelling for industrial warehouse plot',qty:'12000',unit:'m³',eqreq:'2x 20T Excavators, 4x Tippers, 1x Grader',start:'2027-01-10',timeline:'3 months',status:'Under Review',at:Date.now()-86400000}],
+ vendors:[{id:'VR-3001',company:'Sri Sai Logistics & Aggregates',name:'Mahesh Kumar',desig:'Procurement Lead',phone:'+91 97012 33445',email:'mahesh@srisai.example',cat:'EPC Company',addr:'Plot 14, IDA Peddapuram, East Godavari, AP',gstin:'37AABCS1234D1Z5',req:'Bulk aggregate transport & excavator deployment',msg:'Empanelment enquiry for upcoming Q1 road packages.',status:'New',at:Date.now()-86400000*3}],
+ svcPub:Object.fromEntries(SVC.map(s=>[s.id,true])),
+ seo:Object.fromEntries(['home','about','services','equipment','industries','projects','reviews','gallery','company-profile','contact','quote','vendor'].map(p=>[p,{title:'',desc:''}])),
+ users:[{name:'Administrator',email:'admin@nexusprojectsindia.com',role:'Super Admin'}],
+ log:[{at:Date.now()-86400000,t:'Quotation QT-2001 marked Under Review'},{at:Date.now()-86400000*2,t:'Enquiry ENQ-1001 received from Coastal Infra Projects'}],
+ co:{...CO},
+ site:{gaId:'',notifyEmail:CO.email,whatsapp:'+91 99489 22223',gscCode:'',linkedin:'',facebook:'',instagram:'',youtube:'',maintMode:'Off'},
+ locations:[{name:'Registered Office',addr:CO.addr}],
+ heroImg:[...HERO_PHOTOS],
+ galleryImgs:GAL_SEED.map(x=>({...x})),
+ profileName:'',
+ profilePdfData:''
+});
+try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB||!DB.equipment)DB=seed();
+['gallery','company-profile','reviews'].forEach(p=>{DB.seo[p]=DB.seo[p]||{title:'',desc:''}});
+if(!DB.locations)DB.locations=[{name:'Registered Office',addr:CO.addr}];
+if(!DB.industries)DB.industries=BASE_IND.map(x=>({...x}));
+if(!DB.testimonials)DB.testimonials=TESTI_SEED.map(x=>({...x}));
+if(!DB.site)DB.site={gaId:'',notifyEmail:DB.co.email,whatsapp:'+91 99489 22223',gscCode:'',linkedin:'',facebook:'',instagram:'',youtube:'',maintMode:'Off'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){try{localStorage.setItem(KEY,JSON.stringify({...DB,heroImg:[],galleryImgs:[],profilePdfData:''}))}catch(_){}}};
+const logit=t=>{DB.log.unshift({at:Date.now(),t});DB.log=DB.log.slice(0,40);save()};
+const nextId=(p,arr)=>p+'-'+(1000+arr.length+1+Math.floor(Math.random()*90));
+const dt=t=>new Date(t).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+
+function readImg(file,maxW=1400){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,maxW/im.width);const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.8))};im.onerror=()=>res(fr.result);im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+function readDataUrl(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)})}
+
+/* ---------- illustrations ---------- */
+const ground=(c)=>`<path d="M0 230 Q160 200 320 214 T640 206 V260 H0Z" fill="${c}"/>`;
+const ART={
+ earth:`<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="640" height="260" fill="#1d2a44"/><path d="M0 170 L120 120 L230 150 L360 96 L500 140 L640 110 V260 H0Z" fill="#26365a"/><path d="M330 236 Q420 150 520 236Z" fill="#6E6254"/>${ground('#2E3B57')}<use href="#exc" x="170" y="120" width="250" height="125" fill="#B9C1CC"/><use href="#truck" x="430" y="160" width="170" height="78" fill="#8E97A4"/></svg>`,
+ road:`<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="640" height="260" fill="#1d2a44"/><path d="M0 150 L640 130 V260 H0Z" fill="#26365a"/><path d="M220 260 L300 138 L340 138 L420 260Z" fill="#3a4766"/><path d="M318 145 V160 M318 175 V195 M318 212 V240" stroke="#A98555" stroke-width="4"/><path d="M40 120 H600" stroke="#8E97A4" stroke-width="6"/><path d="M80 120 V200 M200 120 V190 M440 120 V190 M560 120 V200" stroke="#8E97A4" stroke-width="10"/><use href="#dozer" x="430" y="180" width="160" height="80" fill="#B9C1CC"/></svg>`,
+ fleet:`<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="640" height="260" fill="#1d2a44"/><path d="M0 160 L160 130 L320 150 L480 120 L640 145 V260 H0Z" fill="#26365a"/>${ground('#2E3B57')}<use href="#dozer" x="20" y="150" width="190" height="95" fill="#8E97A4"/><use href="#exc" x="200" y="112" width="250" height="125" fill="#B9C1CC"/><use href="#truck" x="440" y="160" width="180" height="82" fill="#8E97A4"/></svg>`,
+ mine:`<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="640" height="260" fill="#1d2a44"/><path d="M0 90 H640 V260 H0Z" fill="#5B5248"/><path d="M40 120 H600 L570 150 H70Z M90 165 H550 L520 195 H120Z" fill="#6E6254"/><path d="M60 150 H580 M110 195 H530" stroke="#857766" stroke-width="3"/><path d="M140 205 H500 L470 260 H170Z" fill="#4A4239"/><use href="#truck" x="170" y="100" width="120" height="55" fill="#B9C1CC"/><use href="#exc" x="350" y="130" width="150" height="75" fill="#B9C1CC"/><use href="#truck" x="250" y="190" width="130" height="60" fill="#D6DCE4"/></svg>`,
+ build:`<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="640" height="260" fill="#1d2a44"/><use href="#crane" x="220" y="10" width="240" height="240" stroke="#B9C1CC" color="#B9C1CC"/><g fill="none" stroke="#8E97A4" stroke-width="5"><rect x="340" y="120" width="200" height="110"/><path d="M340 175 H540 M390 120 V230 M440 120 V230 M490 120 V230"/></g>${ground('#2E3B57')}<use href="#exc" x="40" y="150" width="190" height="95" fill="#8E97A4"/></svg>`,
+ haul:`<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="640" height="260" fill="#1d2a44"/><path d="M0 140 L200 110 L380 135 L640 100 V260 H0Z" fill="#26365a"/><path d="M0 230 H640 V260 H0Z" fill="#3a4766"/><path d="M20 244 H80 M140 244 H200 M260 244 H320 M380 244 H440 M500 244 H560" stroke="#A98555" stroke-width="3"/><path d="M60 170 H150 M40 190 H160 M80 210 H170" stroke="#8E97A4" stroke-width="3" stroke-linecap="round"/><use href="#truck" x="180" y="128" width="230" height="105" fill="#B9C1CC"/><use href="#truck" x="430" y="170" width="140" height="64" fill="#8E97A4"/></svg>`,
+ crusher:`<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="640" height="260" fill="#1d2a44"/>${ground('#2E3B57')}<g fill="#B9C1CC"><path d="M180 90 H300 L270 150 H210Z"/><rect x="200" y="150" width="80" height="60"/><path d="M280 170 L470 100 L478 112 L290 186Z"/><rect x="460" y="190" width="10" height="30"/><rect x="215" y="210" width="10" height="20"/><rect x="255" y="210" width="10" height="20"/></g><path d="M440 230 Q490 130 540 230Z" fill="#6E6254"/></svg>`
+};
+const artFor=c=>ART[CATART[c]==='exc'?'earth':CATART[c]==='truck'?'haul':CATART[c]==='dozer'?'road':CATART[c]==='crusher'?'crusher':'fleet'];
+const SLIDES=[{tab:`Nexus Enterprises`,k:`Earthworks | Infrastructure | Mining`,h:`Engineering progress. Building infrastructure. Powering industries.`,p:`Earthworks, mining support, infrastructure development and heavy equipment solutions for industrial and large-scale projects.`,to:`services`,svg:`<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs>
+<linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A111F"/><stop offset=".5" stop-color="#1C2943"/><stop offset=".78" stop-color="#5B4B3C"/><stop offset="1" stop-color="#9C7B4F"/></linearGradient>
+<radialGradient id="a2" cx=".72" cy=".6" r=".42"><stop offset="0" stop-color="#E2B878" stop-opacity=".55"/><stop offset="1" stop-color="#E2B878" stop-opacity="0"/></radialGradient>
+<radialGradient id="a3"><stop offset="0" stop-color="#C9B59A" stop-opacity=".45"/><stop offset="1" stop-color="#C9B59A" stop-opacity="0"/></radialGradient>
+<linearGradient id="a4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4139"/><stop offset="1" stop-color="#2A2622"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#a1)"/><rect width="1600" height="900" fill="url(#a2)"/>
+<path d="M0 520 L140 470 L260 500 L420 430 L560 480 L700 420 L860 470 L1000 405 L1160 455 L1320 400 L1460 450 L1600 420 V900 H0Z" fill="#2A3550" opacity=".85"/>
+<path d="M0 560 L200 520 L380 545 L600 500 L820 540 L1060 495 L1300 530 L1600 505 V900 H0Z" fill="#20293F"/>
+<path d="M0 590 H1600 V900 H0Z" fill="url(#a4)"/>
+<g stroke="#D4A86A" stroke-opacity=".5" stroke-width="2">
+<path d="M80 600 H1560 L1500 650 H140Z" fill="#433B34"/><path d="M150 662 H1490 L1420 715 H220Z" fill="#4C433B"/><path d="M230 727 H1410 L1330 785 H310Z" fill="#544A40"/><path d="M320 797 H1320 L1240 860 H400Z" fill="#3F3832"/></g>
+<path d="M140 650 L1500 650 L1460 662 L180 662Z M220 715 L1420 715 L1395 727 L250 727Z" fill="#2B2622"/>
+<path d="M1500 650 L1580 600 L1600 600 L1600 900 L1240 900 L1330 785 L1410 727 L1420 715Z" fill="#5E544A" opacity=".55"/>
+<ellipse cx="1030" cy="700" rx="260" ry="70" fill="url(#a3)"/><ellipse cx="560" cy="640" rx="200" ry="50" fill="url(#a3)"/>
+<use href="#truck" x="377" y="587" width="200" height="92" fill="#C9A15A" opacity="0.55"/><use href="#truck" x="380" y="590" width="200" height="92" fill="#121826"/><use href="#exc" x="877" y="617" width="330" height="165" fill="#C9A15A" opacity="0.55"/><use href="#exc" x="880" y="620" width="330" height="165" fill="#111723"/><use href="#truck" x="1147" y="697" width="330" height="150" fill="#C9A15A" opacity="0.55"/><use href="#truck" x="1150" y="700" width="330" height="150" fill="#0E1420"/>
+<ellipse cx="1300" cy="840" rx="320" ry="60" fill="url(#a3)"/>
+<rect width="1600" height="900" fill="url(#heroFade)"/></svg>`},{k:`Infrastructure projects`,h:`Roads, highways and industrial corridors.`,p:`Road formation, embankments, drainage and site development for highways and industrial corridors.`,to:`infrastructure-projects`,svg:`<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs>
+<linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05080F"/><stop offset=".55" stop-color="#101A2E"/><stop offset="1" stop-color="#253350"/></linearGradient>
+<radialGradient id="b2"><stop offset="0" stop-color="#FFE7B8" stop-opacity=".9"/><stop offset=".25" stop-color="#F6D49A" stop-opacity=".35"/><stop offset="1" stop-color="#F6D49A" stop-opacity="0"/></radialGradient>
+<linearGradient id="b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D49A" stop-opacity=".28"/><stop offset="1" stop-color="#F6D49A" stop-opacity="0"/></linearGradient>
+<linearGradient id="b4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF4DA" stop-opacity=".45"/><stop offset="1" stop-color="#FFF4DA" stop-opacity="0"/></linearGradient>
+<radialGradient id="b5" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#3B4A6B" stop-opacity=".8"/><stop offset="1" stop-color="#3B4A6B" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="900" fill="url(#b1)"/><circle cx="663" cy="77" r="1.6" fill="#fff" opacity="0.3"/><circle cx="148" cy="420" r="0.8" fill="#fff" opacity="0.7"/><circle cx="1193" cy="29" r="1" fill="#fff" opacity="0.3"/><circle cx="176" cy="222" r="1.6" fill="#fff" opacity="0.3"/><circle cx="492" cy="46" r="1.6" fill="#fff" opacity="0.3"/><circle cx="1158" cy="63" r="1" fill="#fff" opacity="0.3"/><circle cx="1181" cy="299" r="1.6" fill="#fff" opacity="0.3"/><circle cx="452" cy="23" r="1" fill="#fff" opacity="0.7"/><circle cx="858" cy="73" r="0.8" fill="#fff" opacity="0.7"/><circle cx="1147" cy="417" r="1" fill="#fff" opacity="0.3"/><circle cx="1191" cy="292" r="1" fill="#fff" opacity="0.7"/><circle cx="199" cy="280" r="0.8" fill="#fff" opacity="0.3"/><circle cx="1267" cy="105" r="1.6" fill="#fff" opacity="0.9"/><circle cx="1591" cy="160" r="1.6" fill="#fff" opacity="0.9"/><circle cx="740" cy="153" r="1" fill="#fff" opacity="0.5"/><circle cx="1431" cy="399" r="1" fill="#fff" opacity="0.3"/><circle cx="1176" cy="153" r="1.6" fill="#fff" opacity="0.7"/><circle cx="1493" cy="229" r="1.2" fill="#fff" opacity="0.3"/><circle cx="241" cy="262" r="1.6" fill="#fff" opacity="0.5"/><circle cx="1550" cy="175" r="1" fill="#fff" opacity="0.9"/><circle cx="863" cy="20" r="0.8" fill="#fff" opacity="0.7"/><circle cx="696" cy="355" r="1.2" fill="#fff" opacity="0.9"/><circle cx="1187" cy="408" r="1.6" fill="#fff" opacity="0.3"/><circle cx="191" cy="138" r="1.6" fill="#fff" opacity="0.3"/><circle cx="124" cy="374" r="1.2" fill="#fff" opacity="0.9"/><circle cx="582" cy="366" r="1.6" fill="#fff" opacity="0.7"/><circle cx="46" cy="236" r="1.2" fill="#fff" opacity="0.5"/><circle cx="1251" cy="59" r="1.6" fill="#fff" opacity="0.3"/><circle cx="446" cy="393" r="1.2" fill="#fff" opacity="0.5"/><circle cx="1512" cy="126" r="1.6" fill="#fff" opacity="0.9"/><circle cx="1016" cy="41" r="1" fill="#fff" opacity="0.9"/><circle cx="822" cy="281" r="1.2" fill="#fff" opacity="0.5"/><circle cx="881" cy="281" r="1.2" fill="#fff" opacity="0.9"/><circle cx="734" cy="349" r="1.6" fill="#fff" opacity="0.5"/><circle cx="309" cy="42" r="1" fill="#fff" opacity="0.5"/><circle cx="475" cy="337" r="1" fill="#fff" opacity="0.3"/><circle cx="993" cy="301" r="1" fill="#fff" opacity="0.7"/><circle cx="577" cy="2" r="1" fill="#fff" opacity="0.9"/><circle cx="1094" cy="189" r="1.2" fill="#fff" opacity="0.5"/><circle cx="1414" cy="263" r="0.8" fill="#fff" opacity="0.9"/><circle cx="1597" cy="348" r="1.6" fill="#fff" opacity="0.9"/><circle cx="817" cy="201" r="0.8" fill="#fff" opacity="0.9"/><circle cx="1299" cy="205" r="0.8" fill="#fff" opacity="0.5"/><circle cx="137" cy="106" r="1.6" fill="#fff" opacity="0.5"/><circle cx="225" cy="174" r="0.8" fill="#fff" opacity="0.3"/><circle cx="0" cy="290" r="1" fill="#fff" opacity="0.3"/><circle cx="744" cy="314" r="0.8" fill="#fff" opacity="0.3"/><circle cx="425" cy="314" r="1.6" fill="#fff" opacity="0.5"/><circle cx="1299" cy="129" r="1.2" fill="#fff" opacity="0.7"/><circle cx="971" cy="62" r="0.8" fill="#fff" opacity="0.9"/><circle cx="954" cy="245" r="1.6" fill="#fff" opacity="0.7"/><circle cx="175" cy="73" r="0.8" fill="#fff" opacity="0.7"/><circle cx="1516" cy="135" r="1.6" fill="#fff" opacity="0.5"/><circle cx="1057" cy="11" r="1" fill="#fff" opacity="0.7"/><circle cx="300" cy="353" r="0.8" fill="#fff" opacity="0.7"/><circle cx="1316" cy="46" r="1.2" fill="#fff" opacity="0.7"/><circle cx="342" cy="182" r="1" fill="#fff" opacity="0.7"/><circle cx="1303" cy="114" r="1" fill="#fff" opacity="0.5"/><circle cx="820" cy="378" r="1" fill="#fff" opacity="0.5"/><circle cx="1060" cy="252" r="1.2" fill="#fff" opacity="0.3"/><circle cx="57" cy="404" r="1.2" fill="#fff" opacity="0.9"/><circle cx="530" cy="99" r="1.2" fill="#fff" opacity="0.9"/><circle cx="1480" cy="178" r="1.2" fill="#fff" opacity="0.3"/><circle cx="451" cy="52" r="1" fill="#fff" opacity="0.9"/><circle cx="402" cy="172" r="1" fill="#fff" opacity="0.9"/><circle cx="1278" cy="312" r="0.8" fill="#fff" opacity="0.9"/><circle cx="1337" cy="176" r="0.8" fill="#fff" opacity="0.3"/><circle cx="795" cy="400" r="1" fill="#fff" opacity="0.9"/><circle cx="365" cy="222" r="1.2" fill="#fff" opacity="0.3"/><circle cx="1478" cy="202" r="1.6" fill="#fff" opacity="0.9"/><circle cx="1522" cy="43" r="1" fill="#fff" opacity="0.5"/><circle cx="260" cy="14" r="1" fill="#fff" opacity="0.9"/><circle cx="1343" cy="74" r="1.6" fill="#fff" opacity="0.7"/><circle cx="319" cy="280" r="1" fill="#fff" opacity="0.3"/><circle cx="29" cy="409" r="0.8" fill="#fff" opacity="0.5"/><circle cx="888" cy="99" r="1" fill="#fff" opacity="0.3"/><circle cx="515" cy="108" r="1.2" fill="#fff" opacity="0.5"/><circle cx="1564" cy="300" r="1.2" fill="#fff" opacity="0.7"/><circle cx="1114" cy="214" r="1" fill="#fff" opacity="0.3"/><circle cx="1515" cy="181" r="1.6" fill="#fff" opacity="0.9"/><circle cx="1027" cy="66" r="1" fill="#fff" opacity="0.3"/><circle cx="901" cy="397" r="1" fill="#fff" opacity="0.3"/><circle cx="1589" cy="409" r="1" fill="#fff" opacity="0.5"/><circle cx="289" cy="242" r="0.8" fill="#fff" opacity="0.3"/><circle cx="667" cy="349" r="1.6" fill="#fff" opacity="0.3"/><circle cx="1147" cy="29" r="1" fill="#fff" opacity="0.5"/><circle cx="567" cy="21" r="0.8" fill="#fff" opacity="0.9"/><circle cx="1150" cy="14" r="0.8" fill="#fff" opacity="0.9"/><circle cx="666" cy="313" r="1" fill="#fff" opacity="0.7"/><circle cx="926" cy="260" r="1.6" fill="#fff" opacity="0.5"/><rect y="380" width="1600" height="200" fill="url(#b5)"/>
+<path d="M0 540 L300 515 L520 530 L800 505 L1100 528 L1350 510 L1600 525 V900 H0Z" fill="#141C2D"/>
+<g fill="#26324B"><rect x="90" y="470" width="660" height="16"/><rect x="140" y="486" width="24" height="70"/><rect x="330" y="486" width="24" height="64"/><rect x="520" y="486" width="24" height="60"/><rect x="700" y="486" width="24" height="56"/></g>
+<path d="M760 520 L840 520 L1600 900 L0 900 Z" fill="#1B2232"/>
+<path d="M798 525 L802 525 L812 560 L804 560Z M816 590 L828 590 L846 650 L830 650Z M840 690 L860 690 L890 780 L866 780Z M876 830 L902 830 L920 900 L892 900Z" fill="#D4A86A" opacity=".9"/>
+<path d="M760 520 L764 520 L120 900 L100 900Z M836 520 L840 520 L1560 900 L1530 900Z" fill="#B9C1CC" opacity=".6"/>
+<g fill="#2C364C"><rect x="420" y="300" width="8" height="300"/><rect x="1200" y="270" width="9" height="340"/><rect x="396" y="292" width="56" height="14" rx="3"/><rect x="1176" y="262" width="58" height="14" rx="3"/></g>
+<path d="M424 306 L240 900 L700 900Z" fill="url(#b3)"/><path d="M1204 276 L960 900 L1520 900Z" fill="url(#b3)"/>
+<circle cx="424" cy="300" r="160" fill="url(#b2)"/><circle cx="1204" cy="270" r="180" fill="url(#b2)"/>
+<path d="M1065 735 L620 690 L630 790Z" fill="url(#b4)" transform="scale(-1 1) translate(-2130 0)"/>
+<use href="#dozer" x="977" y="647" width="330" height="165" fill="#F6D49A" opacity="0.45"/><use href="#dozer" x="980" y="650" width="330" height="165" fill="#0C111C"/>
+<use href="#truck" x="557" y="557" width="190" height="86" fill="#F6D49A" opacity="0.35"/><use href="#truck" x="560" y="560" width="190" height="86" fill="#0C111C"/>
+<rect width="1600" height="900" fill="url(#heroFade)"/></svg>`},{k:`Earthworks &amp; excavation`,h:`Moving earth at scale.`,p:`Bulk earthwork, rock excavation, cutting and filling, executed with planned machinery and site control.`,to:`earthworks-excavation`,svg:`<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs>
+<linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121B2E"/><stop offset=".55" stop-color="#2B3550"/><stop offset=".85" stop-color="#6B5A47"/><stop offset="1" stop-color="#8E7352"/></linearGradient>
+<radialGradient id="c2" cx=".35" cy=".72" r=".5"><stop offset="0" stop-color="#D9AE72" stop-opacity=".5"/><stop offset="1" stop-color="#D9AE72" stop-opacity="0"/></radialGradient>
+<radialGradient id="c3"><stop offset="0" stop-color="#BFA78A" stop-opacity=".55"/><stop offset="1" stop-color="#BFA78A" stop-opacity="0"/></radialGradient>
+<linearGradient id="c4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A4C3F"/><stop offset="1" stop-color="#211D19"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#c1)"/><rect width="1600" height="900" fill="url(#c2)"/>
+<path d="M0 600 L180 560 L360 585 L560 545 L760 580 L980 540 L1200 575 L1400 545 L1600 570 V900 H0Z" fill="#283147"/>
+<path d="M0 720 Q400 650 800 690 T1600 680 V900 H0Z" fill="url(#c4)"/>
+<path d="M520 720 Q700 520 900 720Z" fill="#6E5B49"/><path d="M560 712 Q700 560 860 712" fill="none" stroke="#D4A86A" stroke-opacity=".45" stroke-width="3"/>
+<ellipse cx="760" cy="690" rx="300" ry="70" fill="url(#c3)"/>
+<use href="#exc" x="817" y="467" width="620" height="310" fill="#C9A15A" opacity="0.55"/><use href="#exc" x="820" y="470" width="620" height="310" fill="#0F1522"/>
+<use href="#truck" x="1237" y="597" width="420" height="190" fill="#C9A15A" opacity="0.55"/><use href="#truck" x="1240" y="600" width="420" height="190" fill="#0C111C"/>
+<g fill="#6E5B49"><circle cx="1399" cy="633" r="5"/><circle cx="1381" cy="612" r="6"/><circle cx="1327" cy="626" r="3"/><circle cx="1360" cy="628" r="5"/><circle cx="1319" cy="615" r="6"/><circle cx="1319" cy="613" r="5"/><circle cx="1325" cy="609" r="5"/><circle cx="1328" cy="616" r="4"/><circle cx="1369" cy="614" r="3"/><circle cx="1360" cy="631" r="4"/><circle cx="1395" cy="614" r="4"/><circle cx="1400" cy="627" r="6"/><circle cx="1353" cy="626" r="4"/><circle cx="1355" cy="620" r="3"/><circle cx="1356" cy="601" r="5"/><circle cx="1380" cy="629" r="6"/></g>
+<ellipse cx="1400" cy="640" rx="240" ry="60" fill="url(#c3)"/>
+<rect width="1600" height="900" fill="url(#heroFade)"/></svg>`},{k:`Project execution &amp; contracting`,h:`Turnkey project execution.`,p:`Turnkey civil and industrial contracting, from mobilisation to handover, with one accountable team.`,to:`project-execution`,svg:`<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs>
+<linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1220"/><stop offset=".6" stop-color="#1F2C48"/><stop offset="1" stop-color="#4C4A55"/></linearGradient>
+<radialGradient id="d2" cx=".8" cy=".75" r=".45"><stop offset="0" stop-color="#C9A15A" stop-opacity=".35"/><stop offset="1" stop-color="#C9A15A" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="900" fill="url(#d1)"/><rect width="1600" height="900" fill="url(#d2)"/><circle cx="663" cy="77" r="1.6" fill="#fff" opacity="0.3"/><circle cx="148" cy="420" r="0.8" fill="#fff" opacity="0.7"/><circle cx="1193" cy="29" r="1" fill="#fff" opacity="0.3"/><circle cx="176" cy="222" r="1.6" fill="#fff" opacity="0.3"/><circle cx="492" cy="46" r="1.6" fill="#fff" opacity="0.3"/><circle cx="1158" cy="63" r="1" fill="#fff" opacity="0.3"/><circle cx="1181" cy="299" r="1.6" fill="#fff" opacity="0.3"/><circle cx="452" cy="23" r="1" fill="#fff" opacity="0.7"/><circle cx="858" cy="73" r="0.8" fill="#fff" opacity="0.7"/><circle cx="1147" cy="417" r="1" fill="#fff" opacity="0.3"/><circle cx="1191" cy="292" r="1" fill="#fff" opacity="0.7"/><circle cx="199" cy="280" r="0.8" fill="#fff" opacity="0.3"/><circle cx="1267" cy="105" r="1.6" fill="#fff" opacity="0.9"/><circle cx="1591" cy="160" r="1.6" fill="#fff" opacity="0.9"/><circle cx="740" cy="153" r="1" fill="#fff" opacity="0.5"/><circle cx="1431" cy="399" r="1" fill="#fff" opacity="0.3"/><circle cx="1176" cy="153" r="1.6" fill="#fff" opacity="0.7"/><circle cx="1493" cy="229" r="1.2" fill="#fff" opacity="0.3"/><circle cx="241" cy="262" r="1.6" fill="#fff" opacity="0.5"/><circle cx="1550" cy="175" r="1" fill="#fff" opacity="0.9"/><circle cx="863" cy="20" r="0.8" fill="#fff" opacity="0.7"/><circle cx="696" cy="355" r="1.2" fill="#fff" opacity="0.9"/><circle cx="1187" cy="408" r="1.6" fill="#fff" opacity="0.3"/><circle cx="191" cy="138" r="1.6" fill="#fff" opacity="0.3"/><circle cx="124" cy="374" r="1.2" fill="#fff" opacity="0.9"/><circle cx="582" cy="366" r="1.6" fill="#fff" opacity="0.7"/><circle cx="46" cy="236" r="1.2" fill="#fff" opacity="0.5"/><circle cx="1251" cy="59" r="1.6" fill="#fff" opacity="0.3"/><circle cx="446" cy="393" r="1.2" fill="#fff" opacity="0.5"/><circle cx="1512" cy="126" r="1.6" fill="#fff" opacity="0.9"/><circle cx="1016" cy="41" r="1" fill="#fff" opacity="0.9"/><circle cx="822" cy="281" r="1.2" fill="#fff" opacity="0.5"/><circle cx="881" cy="281" r="1.2" fill="#fff" opacity="0.9"/><circle cx="734" cy="349" r="1.6" fill="#fff" opacity="0.5"/><circle cx="309" cy="42" r="1" fill="#fff" opacity="0.5"/><circle cx="475" cy="337" r="1" fill="#fff" opacity="0.3"/><circle cx="993" cy="301" r="1" fill="#fff" opacity="0.7"/><circle cx="577" cy="2" r="1" fill="#fff" opacity="0.9"/><circle cx="1094" cy="189" r="1.2" fill="#fff" opacity="0.5"/><circle cx="1414" cy="263" r="0.8" fill="#fff" opacity="0.9"/>
+<path d="M0 620 L240 590 L520 610 L820 575 L1100 600 L1360 580 L1600 595 V900 H0Z" fill="#1A2235"/>
+<use href="#crane" x="700" y="150" width="680" height="680" stroke="#8E97A4" color="#8E97A4"/>
+<use href="#crane" x="1180" y="260" width="460" height="460" stroke="#5F6878" color="#5F6878"/>
+<g fill="none" stroke="#7D8696" stroke-width="6"><rect x="990" y="500" width="470" height="300"/><path d="M990 560 H1460 M990 620 H1460 M990 680 H1460 M990 740 H1460 M1080 500 V800 M1170 500 V800 M1260 500 V800 M1350 500 V800"/></g><rect x="1006" y="520" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1006" y="562" width="26" height="16" fill="#E9C38A" opacity="0.8"/><rect x="1006" y="604" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1006" y="646" width="26" height="16" fill="#E9C38A" opacity="0.35"/><rect x="1006" y="688" width="26" height="16" fill="#E9C38A" opacity="0.35"/><rect x="1006" y="730" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1052" y="520" width="26" height="16" fill="#E9C38A" opacity="0.35"/><rect x="1052" y="562" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1052" y="604" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1052" y="646" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1052" y="688" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1052" y="730" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1098" y="520" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1098" y="562" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1098" y="604" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1098" y="646" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1098" y="688" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1098" y="730" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1144" y="520" width="26" height="16" fill="#E9C38A" opacity="0.8"/><rect x="1144" y="562" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1144" y="604" width="26" height="16" fill="#E9C38A" opacity="0.8"/><rect x="1144" y="646" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1144" y="688" width="26" height="16" fill="#E9C38A" opacity="0.35"/><rect x="1144" y="730" width="26" height="16" fill="#E9C38A" opacity="0.35"/><rect x="1190" y="520" width="26" height="16" fill="#E9C38A" opacity="0.35"/><rect x="1190" y="562" width="26" height="16" fill="#E9C38A" opacity="0.8"/><rect x="1190" y="604" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1190" y="646" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1190" y="688" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1190" y="730" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1236" y="520" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1236" y="562" width="26" height="16" fill="#E9C38A" opacity="0.8"/><rect x="1236" y="604" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1236" y="646" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1236" y="688" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1236" y="730" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1282" y="520" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1282" y="562" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1282" y="604" width="26" height="16" fill="#E9C38A" opacity="0.35"/><rect x="1282" y="646" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1282" y="688" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1282" y="730" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1328" y="520" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1328" y="562" width="26" height="16" fill="#E9C38A" opacity="0.8"/><rect x="1328" y="604" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1328" y="646" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1328" y="688" width="26" height="16" fill="#E9C38A" opacity="0.35"/><rect x="1328" y="730" width="26" height="16" fill="#E9C38A" opacity="0.8"/><rect x="1374" y="520" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1374" y="562" width="26" height="16" fill="#E9C38A" opacity="0.35"/><rect x="1374" y="604" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1374" y="646" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1374" y="688" width="26" height="16" fill="#E9C38A" opacity="0.35"/><rect x="1374" y="730" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1420" y="520" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1420" y="562" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1420" y="604" width="26" height="16" fill="#E9C38A" opacity="0.55"/><rect x="1420" y="646" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1420" y="688" width="26" height="16" fill="#E9C38A" opacity="0.0"/><rect x="1420" y="730" width="26" height="16" fill="#E9C38A" opacity="0.0"/>
+<circle cx="1135" cy="70" r="6" fill="#E5484D"/><circle cx="1442" cy="300" r="5" fill="#E5484D"/>
+<path d="M0 780 Q500 740 900 770 T1600 760 V900 H0Z" fill="#141A28"/>
+<use href="#exc" x="377" y="697" width="300" height="150" fill="#C9A15A" opacity="0.55"/><use href="#exc" x="380" y="700" width="300" height="150" fill="#0C111C"/><use href="#truck" x="117" y="737" width="240" height="110" fill="#C9A15A" opacity="0.55"/><use href="#truck" x="120" y="740" width="240" height="110" fill="#0C111C"/>
+<rect width="1600" height="900" fill="url(#heroFade)"/></svg>`}];
+const heroFadeDefs=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="heroFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B1220" stop-opacity=".88"/><stop offset=".45" stop-color="#0B1220" stop-opacity=".45"/><stop offset=".75" stop-color="#0B1220" stop-opacity=".05"/><stop offset="1" stop-color="#0B1220" stop-opacity="0"/></linearGradient></defs></svg>`;
+const HEROHTML=()=>`<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Nexus Enterprises highlights">${heroFadeDefs}
+${SLIDES.map((s,i)=>{const ph=DB.heroImg&&DB.heroImg[i];return `<div class="slide${i===0?' on':''}" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" ${i?'aria-hidden="true"':''}>${ph?`<img class="scene" src="${esc(ph)}" alt="${esc(s.h)}"><div class="scrim"></div>`:s.svg}
+<div class="wrap"><div class="kick">${s.k}</div><h1>${s.h}</h1><p>${s.p}</p><div class="cta"><a class="btn" href="#${s.to}">${s.to==='services'?'Explore Our Services':'Explore this service'}</a><a class="btn ghost" href="#quote">Request a Quote</a></div></div></div>`}).join('')}
+<div class="hnav"><div class="wrap"><div class="tabs" role="tablist">${SLIDES.map((s,i)=>`<button role="tab" aria-selected="${i===0}" data-slide="${i}" class="${i===0?'on':''}"><span class="bar"><i></i></span><b>0${i+1}</b> ${s.tab||s.k}</button>`).join('')}</div>
+<div class="arr"><button data-step="-1" aria-label="Previous slide">‹</button><button data-pp aria-label="Pause slideshow">❚❚</button><button data-step="1" aria-label="Next slide">›</button></div></div></div></section>`;
+let hIdx=0,hTimer=null,hPaused=false;const HDUR=7000;
+function heroGo(i){const h=document.getElementById('hero');if(!h)return;hIdx=(i+SLIDES.length)%SLIDES.length;
+ h.querySelectorAll('.slide').forEach((s,j)=>{s.classList.toggle('on',j===hIdx);s.toggleAttribute('aria-hidden',j!==hIdx)});
+ h.querySelectorAll('.tabs button').forEach((b,j)=>{b.classList.toggle('on',j===hIdx);b.setAttribute('aria-selected',j===hIdx);const bar=b.querySelector('i');bar.style.animation='none';bar.offsetWidth;bar.style.animation=''});
+ h.classList.toggle('paused',hPaused);heroArm()}
+function heroArm(){clearTimeout(hTimer);if(!hPaused&&document.getElementById('hero'))hTimer=setTimeout(()=>heroGo(hIdx+1),HDUR)}
+
+/* ---------- render helpers ---------- */
+const app=document.getElementById('app');
+const pageHero=(crumb,title,text,art)=>`<section class="phero"><div class="art">${PHOTO[art]?`<img src="${PHOTO[art]}" alt="" style="width:100%;height:100%;object-fit:cover">`:ART[art]||''}</div><div style="position:absolute;inset:0;background:linear-gradient(90deg,#172238 45%,rgba(23,34,56,.42))"></div><div class="wrap"><div class="crumb"><a href="#home">Home</a> / ${crumb}</div><h1>${title}</h1><p>${text}</p></div></section>`;
+const sectorCard=s=>`<a class="sector" href="#${s.id}"><div class="art">${PHOTO[s.art]?`<img src="${PHOTO[s.art]}" alt="${esc(s.t)}" style="width:100%;height:100%;object-fit:cover" loading="lazy">`:ART[s.art]}</div><div class="tx"><h3>${s.t}</h3><p>${s.d}</p><span class="go">View service →</span></div></a>`;
+const ctaBand=()=>`<div class="ctab"><div class="wrap"><div><h2 style="margin:0 0 8px">Have a project in mind?</h2><p style="margin:0;color:#C6CDD7">Let's discuss your infrastructure, earthwork, mining or industrial project requirements.</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#quote">Request a Quote</a><a class="btn ghost" href="#contact">Contact Our Team</a></div></div></div>`;
+const pubSvc=()=>SVC.filter(s=>DB.svcPub[s.id]);
+const pubInd=()=>DB.industries.filter(i=>i.pub);
+const pubTesti=()=>DB.testimonials.filter(t=>t.pub);
+const userIcon=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`;
+const clientPhotoHtml=(t,sz=48)=>t.photo?`<img class="t-photo" src="${t.photo}" alt="${esc(t.name)}" style="width:${sz}px;height:${sz}px">`:`<span class="t-av" style="width:${sz}px;height:${sz}px" aria-hidden="true">${userIcon(Math.round(sz*0.48))}</span>`;
+const starsHtml=n=>{const v=Math.max(1,Math.min(5,+n||5));return `<span class="stars" aria-label="${v} out of 5 stars">${'★'.repeat(v)}${'☆'.repeat(5-v)}</span>`};
+const testiCard=t=>`<article class="card tcard">${t.workImg?`<div style="height:170px;overflow:hidden;cursor:pointer" data-workimg="${esc(t.id)}" role="button" tabindex="0" aria-label="View site work photo for ${esc(t.name)}"><img src="${t.workImg}" alt="Site work for ${esc(t.company||t.name)}" style="width:100%;height:100%;object-fit:cover"></div>`:''}<div class="tbody"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">${starsHtml(t.rating)}${t.at?`<span class="note">${dt(t.at)}</span>`:''}</div><div style="margin-bottom:12px"><span class="badge" style="white-space:normal">${esc(t.cat)}</span></div><blockquote>“${esc(t.quote)}”</blockquote></div><div class="tmeta"><div class="t-author">${clientPhotoHtml(t,42)}<div><b>${esc(t.name)}</b><div class="note">${esc(t.role)}${t.company?' · '+esc(t.company):''}</div></div></div></div></article>`;
+const testiSummary=()=>{const L=pubTesti();const avg=L.length?(L.reduce((a,t)=>a+(+t.rating||5),0)/L.length).toFixed(1):'5.0';return `<div class="rbar"><div><div style="display:flex;align-items:center;gap:10px"><b style="font:800 28px Archivo,sans-serif">${avg} / 5</b>${starsHtml(Math.round(+avg))}</div><div class="note">Based on ${L.length} published client review${L.length===1?'':'s'}</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn line sm" href="#reviews">View all reviews</a><a class="btn sm" href="#reviews" data-writerev>Write a review</a></div></div>`};
+let tIdx=0;
+function spotHtml(L){if(!L.length)return `<div class="empty">No published reviews yet.</div>`;const i=((tIdx%L.length)+L.length)%L.length;const t=L[i];
+ return `<div class="t-spot"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">${starsHtml(t.rating)}<span class="t-pill">${esc(t.cat)}</span></div><div class="${t.workImg?'t-spot-grid':''}"><blockquote class="t-quote">“${esc(t.quote)}”</blockquote>${t.workImg?`<div><img class="t-work-thumb" src="${t.workImg}" alt="Site work for ${esc(t.company||t.name)}" data-workimg="${esc(t.id)}" role="button" tabindex="0"><div style="font-size:12px;color:#B9C1CC;margin-top:6px;text-align:right">Site work photo · Click to enlarge</div></div>`:''}</div><div class="t-foot"><div class="t-author">${clientPhotoHtml(t,50)}<div><b style="color:#fff;font-size:16px">${esc(t.name)}</b><div style="color:#B9C1CC;font-size:13.5px">${esc(t.role)}${t.company?' · '+esc(t.company):''}</div>${t.at?`<div style="color:#8E97A4;font-size:12px;margin-top:2px">Reviewed ${dt(t.at)}</div>`:''}</div></div><div class="t-nav"><div class="t-dots" role="tablist" aria-label="Select review">${L.map((_,j)=>`<button type="button" class="${j===i?'on':''}" data-tpick="${j}" aria-label="Review ${j+1} of ${L.length}"></button>`).join('')}</div><button type="button" data-tstep="-1" aria-label="Previous review">‹</button><button type="button" data-tstep="1" aria-label="Next review">›</button></div></div></div>`}
+function homeReviews(){const L=pubTesti();const avg=L.length?(L.reduce((a,t)=>a+(+t.rating||5),0)/L.length).toFixed(1):'5.0';
+ return `<section style="background:#ECEFF4;border-top:1px solid var(--line)"><div class="wrap">
+ <div class="t-head"><div><div class="eyebrow">Client reviews &amp; testimonials</div><h2 style="margin:0">Trusted by project teams and contractors.</h2></div>
+ <div class="t-rating-pill"><span style="font:800 22px Archivo,sans-serif">${avg}</span>${starsHtml(Math.round(+avg))}<span class="note">${L.length} verified review${L.length===1?'':'s'}</span><a class="btn sm line" href="#reviews">All reviews</a><a class="btn sm" href="#reviews" data-writerev>Write a review</a></div></div>
+ ${L.length?`<div id="tSpot">${spotHtml(L)}</div>`:`<div class="empty">No published reviews yet. <a href="#reviews">Submit the first review</a>.</div>`}
+ <div class="t-trust"><span>EPC Contractors</span><i>•</i><span>Industrial Parks</span><i>•</i><span>Mining &amp; Quarries</span><i>•</i><span>Highway Corridors</span><i>•</i><span>Port Terminals</span></div>
+ </div></section>`}
+function testiPick(n){const L=pubTesti();if(!L.length)return;tIdx=((n%L.length)+L.length)%L.length;const sp=document.getElementById('tSpot');if(sp)sp.innerHTML=spotHtml(L)}
+const waHref=()=>{const num=(DB.site?.whatsapp||DB.co.phones[0]||'+919948922223').replace(/[^\d]/g,'');return `https://wa.me/${num}?text=${encodeURIComponent('Hello Nexus Enterprises, I have a project enquiry.')}`};
+
+const P={};
+P.home=()=>`
+${HEROHTML()}
+<div class="strip"><div class="wrap">${pubSvc().map(x=>`<a href="#${x.id}"><b>${x.s}</b>View service →</a>`).join('')}</div></div>
+<section><div class="wrap split"><div><div class="eyebrow">About Nexus Enterprises</div><h2>Building the foundation of progress.</h2><p class="lead">Nexus Enterprises is an infrastructure and industrial services company providing earthworks, excavation, mining support, heavy equipment and machinery services, infrastructure development, project execution, contracting, transportation and logistics.</p><p class="lead">We work with corporate clients, government contractors, infrastructure developers and industrial companies as a project execution partner — planning resources, mobilising machinery and delivering site work to scope.</p><a class="btn line" href="#about">About the company</a></div>
+<div class="pillars"><div><b>Execution</b><span>Planned site work delivered to agreed scope.</span></div><div><b>Machinery</b><span>Earthmoving and material-handling equipment.</span></div><div><b>Mining support</b><span>Excavation, overburden and material movement.</span></div><div><b>Logistics</b><span>Bulk material transport and equipment mobilisation.</span></div></div></div></section>
+<section class="dark"><div class="wrap"><div class="eyebrow">Core business sectors</div><h2>${pubSvc().length===6?'Six':'Core'} sectors. One accountable partner.</h2><p class="lead" style="margin-bottom:36px">Each sector is backed by dedicated machinery, site teams and coordinated project management.</p><div class="grid">${pubSvc().map(sectorCard).join('')}</div></div></section>
+<section><div class="wrap"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;margin-bottom:28px"><div><div class="eyebrow">Equipment & machinery</div><h2 style="margin:0">Machinery for demanding sites.</h2></div><a class="btn line" href="#equipment">View equipment catalogue</a></div>
+<div class="grid">${EQCAT.map(c=>{const item=DB.equipment.find(e=>e.cat===c&&e.pub);const photo=item?.imgs?.[0];return `<a class="card" href="#equipment" style="text-decoration:none"><div style="height:120px">${photo?`<img src="${photo}" alt="${esc(c)}" style="width:100%;height:100%;object-fit:cover">`:artFor(c)}</div><div style="padding:16px 18px"><b>${c}</b></div></a>`}).join('')}</div></div></section>
+<section><div class="wrap"><div class="eyebrow">Capabilities</div><h2>How we deliver a project.</h2><p class="lead" style="margin-bottom:34px">A structured approach that keeps scope, machinery and timelines under control from the first site visit to handover.</p>
+<div class="steps">${[['Site survey & scoping','Ground conditions, quantities and access assessed on site.'],['Planning & estimation','Method, machinery mix, manpower and schedule prepared.'],['Resource mobilisation','Equipment, operators and logistics moved to site.'],['Execution & supervision','Supervised daily operations with safety controls.'],['Reporting & handover','Progress reporting, measurements and completion handover.']].map(([a,b],i)=>`<div class="st"><span class="dot">${i+1}</span><b>${a}</b><p>${b}</p></div>`).join('')}</div></div></section>
+<section style="background:#E6EAEF"><div class="wrap"><div class="eyebrow">Industries we serve</div><h2>Supporting the sectors that build India.</h2><div class="grid" style="margin-top:30px">${pubInd().map(indCard).join('')}</div></div></section>
+<section><div class="wrap"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end"><div><div class="eyebrow">Project portfolio</div><h2 style="margin:0">Projects</h2></div><a class="btn line" href="#projects">View all projects</a></div>${projGrid()}</div></section>
+${homeReviews()}
+<section class="darker"><div class="wrap"><div class="eyebrow">Why choose Nexus</div><h2 style="margin-bottom:28px">What clients can expect from us.</h2><div class="why">${[['Operational reliability','Disciplined site operations planned around your schedule and site conditions.'],['Equipment capability','Earthmoving, loading, hauling and crushing machinery matched to the job.'],['Project execution','Clear scope, planned mobilisation and coordinated delivery on site.'],['Professional coordination','A single point of contact from enquiry through to completion.'],['Safety-conscious operations','Site practices that put people, machinery and surroundings first.'],['Long-term partnerships','We aim to be the contractor you call again for the next project.']].map(([a,b])=>`<div><b>${a}</b><span style="color:#C6CDD7">${b}</span></div>`).join('')}</div></div></section>
+<section class="pband"><div class="wrap"><div><div class="eyebrow" style="color:var(--gold)">For procurement teams</div><h2 style="margin:0 0 8px">Download our company profile.</h2><p style="margin:0;color:#C6CDD7;max-width:60ch">Services, capabilities, equipment categories, industries served and registration details in one document.</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#company-profile">Company profile (PDF)</a><a class="btn ghost" href="#vendor">Vendor registration</a></div></div></section>
+${ctaBand()}`;
+function indCard(i){const t=i.name??i[0],d=i.desc??i[1],p=i.icon??i[2];return `<div class="card" style="padding:22px"><div style="width:48px;height:48px;border-radius:6px;background:var(--navy);display:grid;place-items:center;margin-bottom:14px">${ico(p,24,'#B9C1CC')}</div><h3 style="font-size:18px">${esc(t)}</h3><p class="note" style="font-size:14.5px;margin:0">${esc(d)}</p></div>`}
+function projGrid(f='All'){const ps=DB.projects.filter(p=>p.pub&&(f==='All'||p.cat===f));return ps.length?`<div class="grid" style="margin-top:26px">${ps.map(p=>`<div class="card pcard" data-proj="${esc(p.id)}" tabindex="0" role="button" aria-label="View project ${esc(p.title)}"><div style="height:160px">${p.imgs?.[0]?`<img src="${p.imgs[0]}" alt="${esc(p.title)}" style="width:100%;height:100%;object-fit:cover">`:ART[(SVC.find(s=>s.t===p.cat)||SVC[0]).art]}</div><div style="padding:18px"><span class="badge ${p.status==='Completed'?'b-ok':p.status==='Ongoing'?'b-new':'b-warn'}">${esc(p.status)}</span><h3 style="margin-top:10px">${esc(p.title)}</h3><p class="note">${esc(p.loc)} · ${esc(p.cat)}</p><p style="font-size:14.5px;margin:0 0 10px">${esc(p.scope)}</p><span style="color:var(--goldd);font-weight:600;font-size:13.5px">View project details →</span></div></div>`).join('')}</div>`:`<div class="empty" style="margin-top:20px"><h3>Project portfolio coming soon</h3><p class="note">Completed and ongoing projects will be published here as they are added by the Nexus team.</p><a class="btn line" href="#quote">Discuss your project</a></div>`}
+P.about=()=>pageHero('About Us','About Nexus Enterprises','An infrastructure and industrial services company and a professional project execution partner.','build')+`
+<section><div class="wrap split" style="align-items:start"><div><div class="eyebrow">Company overview</div><h2>A project execution and industrial contracting partner.</h2><p class="lead">Nexus Enterprises is an infrastructure and industrial services company providing solutions in earthworks, excavation, mining support, heavy equipment and machinery services, infrastructure development, project execution, contracting, transportation and logistics.</p></div>
+<div class="pillars" style="grid-template-columns:1fr"><div><b>Vision</b><span>To become a trusted and leading name in India's infrastructure, mining and industrial services sector.</span></div><div><b>Mission</b><span>To deliver reliable, efficient and sustainable project solutions through operational excellence, technical capabilities and strong client partnerships.</span></div></div></div></section>
+<section class="dark"><div class="wrap"><div class="grid">${[['Business philosophy','We take responsibility for outcomes, not just hours on site. Every engagement starts with understanding scope, ground conditions and timelines.'],['Operational capabilities','Earthworks, excavation, mining support, machinery deployment, contracting and material logistics under one coordinated team.'],['Quality commitment','Work executed to agreed specifications, with supervision on site and clear reporting to the client.'],['Safety commitment','Safe machinery operation, trained operators and site discipline are part of how we plan every job.'],['Project execution approach','Survey and scoping, resource planning, mobilisation, execution and handover — with one point of contact throughout.']].map(([a,b])=>`<div><h3 style="color:#fff">${a}</h3><p>${b}</p></div>`).join('')}</div></div></section>${ctaBand()}`;
+P.services=()=>pageHero('Our Services','Our services','Integrated service lines covering earthworks, infrastructure, machinery, mining support, contracting and logistics.','fleet')+`<section><div class="wrap"><div class="grid">${pubSvc().map(sectorCard).join('')}</div></div></section>${ctaBand()}`;
+const svcPage=s=>()=>pageHero(`<a href="#services">Services</a> / ${s.t}`,s.t,s.d,s.art)+`
+<section><div class="wrap split" style="align-items:start"><div><div class="eyebrow">Scope of work</div><h2>What we deliver</h2><ul class="list">${s.scope.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div><div class="card" style="padding:24px"><h3>Key capabilities</h3><p class="note" style="font-size:15px">Site assessment and scoping · resource and machinery planning · mobilisation · supervised execution · progress reporting.</p><h3 style="margin-top:22px">Related equipment</h3><div style="display:flex;flex-wrap:wrap;gap:8px">${s.eq.map(e=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#equipment">${e}</a>`).join('')}</div><a class="btn" style="margin-top:24px;width:100%" href="#quote" data-ptype="${s.s}">Enquire about ${s.s.toLowerCase()}</a></div></div></div></section>${ctaBand()}`;
+SVC.forEach(s=>P[s.id]=svcPage(s));
+function refreshNav(){
+ const vis=pubSvc();
+ document.getElementById('ddm').innerHTML=`<a href="#services">All services</a>`+vis.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('');
+ document.getElementById('mnav').innerHTML=`<a href="#home">Home</a><a href="#services">Services</a>${vis.map(s=>`<a class="sub" href="#${s.id}">${s.t}</a>`).join('')}<a href="#equipment">Equipment</a><a href="#industries">Industries</a><a href="#projects">Projects</a><a class="sub" href="#gallery">Project Gallery</a><a href="#reviews">Client Reviews</a><a href="#about">About Us</a><a href="#company-profile">Company Profile</a><a href="#contact">Contact</a><a href="#vendor">Vendor Registration</a><a href="tel:${(DB.co.phones[0]||'+919948922223').replace(/\s/g,'')}">Call ${esc(DB.co.phones[0]||'+91 99489 22223')}</a><a class="btn" style="margin-top:14px;border:0" href="#quote">Request a Quote</a>`;
+ footer();
+}
+function addSvc(sv){if(!SVC.find(x=>x.id===sv.id))SVC.push(sv);DB.svcPub[sv.id]=DB.svcPub[sv.id]??true;P[sv.id]=svcPage(sv);refreshNav()}
+let eqFilter='All',eqQ='';
+P.equipment=()=>pageHero('Equipment & Machinery','Equipment & machinery','Browse machinery categories and send an enquiry for your project requirement.','fleet')+`<section><div class="wrap"><div class="eqtools"><input id="eqq" type="search" placeholder="Search equipment, model or capacity" aria-label="Search equipment" style="max-width:300px" value="${esc(eqQ)}">${['All',...EQCAT].map(c=>`<button class="chip ${c===eqFilter?'on':''}" data-cat="${c}">${c}</button>`).join('')}</div><div id="eqlist"></div><p class="note" style="margin-top:18px">Fleet deployment availability is subject to project schedule confirmation by the Nexus operations team.</p></div></section>`;
+function eqList(){const el=document.getElementById('eqlist');if(!el)return;const L=DB.equipment.filter(e=>e.pub&&(eqFilter==='All'||e.cat===eqFilter)&&(e.name+' '+e.cat+' '+e.model+' '+(e.capacity||'')).toLowerCase().includes(eqQ.toLowerCase()));
+el.innerHTML=L.length?`<div class="grid">${L.map(e=>`<div class="card"><div style="height:150px">${e.imgs?.[0]?`<img src="${e.imgs[0]}" alt="${esc(e.name)}" style="width:100%;height:100%;object-fit:cover">`:artFor(e.cat)}</div><div style="padding:18px"><span class="note">${esc(e.cat)}</span><h3 style="margin:6px 0">${esc(e.name)}</h3>${e.model?`<p class="note" style="margin:0 0 4px"><b>Model:</b> ${esc(e.model)}${e.capacity?' · <b>Capacity:</b> '+esc(e.capacity):''}</p>`:''}${e.specs?`<p class="note" style="margin:0 0 6px">${esc(e.specs)}</p>`:''}<p style="font-size:14.5px;margin:8px 0 14px">${esc(e.desc)}</p>${e.avail?`<span class="badge ${e.avail==='Available'?'b-ok':e.avail==='On deployment'?'b-warn':'b-no'}">${esc(e.avail)}</span> `:''}<a class="btn sm navy" href="#quote" data-eq="${esc(e.name)}">Send enquiry</a></div></div>`).join('')}</div>`:`<div class="empty">No equipment matches your search.</div>`}
+P.industries=()=>pageHero('Industries We Serve','Industries we serve','Earthworks, machinery and logistics support across core infrastructure and industrial sectors.','mine')+`<section><div class="wrap"><div class="grid">${pubInd().map(indCard).join('')}</div></div></section>${ctaBand()}`;
+let prFilter='All';
+P.projects=()=>pageHero('Projects','Projects & portfolio','Selected work by Nexus Enterprises, filterable by service category. Click any project for full scope details.','build')+`<section><div class="wrap"><div class="eqtools">${['All',...pubSvc().map(s=>s.t)].map(c=>`<button class="chip ${c===prFilter?'on':''}" data-pcat="${c}">${c}</button>`).join('')}</div>${projGrid(prFilter)}</div></section>`;
+let rFilter='All';
+P.reviews=()=>pageHero('Client Reviews','Client reviews & testimonials','Feedback from EPC contractors, industrial developers, mining operators and procurement teams.','build')+`<section><div class="wrap">
+${testiSummary()}
+<div class="eqtools">${['All',...pubSvc().map(s=>s.t)].map(c=>`<button class="chip ${c===rFilter?'on':''}" data-rcat="${c}">${c}</button>`).join('')}</div>
+${(()=>{const L=pubTesti().filter(t=>rFilter==='All'||t.cat===rFilter);return L.length?`<div class="grid">${L.map(testiCard).join('')}</div>`:`<div class="empty">No reviews in this category yet.</div>`})()}
+<div class="formbox" id="revFormBox" style="margin-top:44px"><h2 style="font-size:28px">Submit a client review</h2><p class="note" style="margin-bottom:18px">Worked with Nexus Enterprises? Share your feedback. New submissions appear in Admin → Client Reviews for publishing.</p>
+<form id="fReview" class="f" novalidate>${fld('name','Full name')}${fld('role','Designation')}${fld('company','Company name')}${fld('cat','Service / Sector','select',true,'',SVC.map(s=>s.t))}${fld('rating','Rating (1 to 5)','select',true,'',['5','4','3','2','1'])}<div><label for="rev_photo">Client small photo (optional)</label><input id="rev_photo" type="file" accept="image/*"></div><div class="full"><label for="rev_work">Project / site work photo (optional)</label><input id="rev_work" type="file" accept="image/*"></div>${fld('quote','Your review','area',true,'full')}<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="full"><button class="btn" type="submit">Submit review</button></div></form></div>
+</div></section>${ctaBand()}`;
+let gFilter='All';
+function galItems(){return DB.galleryImgs&&DB.galleryImgs.length?DB.galleryImgs:pubSvc().map(s=>({cap:s.t,cat:s.s,art:s.art}))}
+P.gallery=()=>pageHero('<a href="#projects">Projects</a> / Gallery','Project gallery','Site and machinery visuals from Nexus Enterprises operations. Click any item to view larger.','mine')+`<section><div class="wrap"><div class="eqtools">${['All',...pubSvc().map(s=>s.s)].map(c=>`<button class="chip ${c===gFilter?'on':''}" data-gcat="${c}">${c}</button>`).join('')}</div>
+<div class="grid">${galItems().filter(g=>gFilter==='All'||g.cat==='All'||g.cat===gFilter).map((g,i)=>`<figure class="card pcard" data-gal="${i}" tabindex="0" role="button" style="margin:0"><div style="height:220px">${g.src?`<img src="${g.src}" alt="${esc(g.cap)}" style="width:100%;height:100%;object-fit:cover">`:ART[g.art]}</div><figcaption style="padding:14px 16px;font-size:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px"><b style="font-size:14.5px;line-height:1.35">${esc(g.cap)}</b><span class="badge" style="white-space:normal">${esc(g.cat)}</span></figcaption></figure>`).join('')}</div>
+<p class="note" style="margin-top:16px">${DB.galleryImgs&&DB.galleryImgs.length?'':'Illustrations shown until site photographs are uploaded in Admin → Manage Gallery.'}</p></div></section>`;
+P['company-profile']=()=>pageHero('Company Profile','Company profile','A summary for procurement teams, EPC companies and government departments.','fleet')+`<section><div class="wrap"><div class="formbox" style="max-width:900px;margin:0 auto">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center;border-bottom:3px solid var(--gold);padding-bottom:18px;margin-bottom:22px"><div style="display:flex;align-items:center;gap:12px;background:var(--navy);padding:12px 16px;border-radius:6px"><svg style="width:80px;height:51px"><use href="#mark"/></svg><span style="color:#fff"><b style="font:800 24px Montserrat;letter-spacing:.05em">NEXUS</b><br><small style="font:600 9px Montserrat;letter-spacing:.42em;color:#C9A15A">ENTERPRISES</small></span></div><div style="text-align:right" class="note">EARTHWORKS | INFRASTRUCTURE | MINING<br>GSTIN: ${esc(DB.co.gstin)}</div></div>
+<h3>Company overview</h3><p>Nexus Enterprises is an infrastructure and industrial services company providing solutions in earthworks, excavation, mining support, heavy equipment and machinery services, infrastructure development, project execution, contracting, transportation and logistics.</p>
+<div class="split" style="gap:24px;align-items:start"><div><h3>Vision</h3><p>To become a trusted and leading name in India's infrastructure, mining and industrial services sector.</p></div><div><h3>Mission</h3><p>To deliver reliable, efficient and sustainable project solutions through operational excellence, technical capabilities and strong client partnerships.</p></div></div>
+<h3>Services</h3><div class="grid" style="gap:14px">${pubSvc().map(s=>`<div><b>${s.t}</b><p class="note" style="margin:4px 0 0">${s.scope.join(' · ')}</p></div>`).join('')}</div>
+<h3 style="margin-top:22px">Industries served</h3><p>${pubInd().map(i=>esc(i.name)).join(' · ')}</p><h3>Equipment categories</h3><p>${EQCAT.join(' · ')}</p>
+<h3>Contact</h3><p>${esc(DB.co.addr)}<br>${DB.co.phones.map(esc).join(' / ')}<br>${esc(DB.co.email)} · ${esc(DB.co.web)}</p>
+<div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><button class="btn" data-dlprof>Download PDF</button><a class="btn line" href="#quote">Request a quotation</a></div><p class="note no-print" id="dlnote" style="margin-top:10px"></p></div></div></section>`;
+P.contact=()=>pageHero('Contact Us','Contact us','Speak to our team about your project, machinery or logistics requirement.','haul')+`
+<section><div class="wrap split" style="align-items:start"><div class="ctinfo"><div><b>Company</b>${esc(DB.co.name)}</div><div><b>Registered office</b>${esc(DB.co.addr)}</div><div><b>Phone</b>${DB.co.phones.map(p=>`<a href="tel:${p.replace(/\s/g,'')}">${esc(p)}</a>`).join('<br>')}</div><div><b>Email</b><a href="mailto:${esc(DB.co.email)}">${esc(DB.co.email)}</a></div><div><b>Website</b>${esc(DB.co.web)}</div>
+${(DB.locations||[]).length>1?`<div><b>Our locations</b>${DB.locations.map(l=>`${esc(l.name)} — ${esc(l.addr)}`).join('<br>')}</div>`:''}<div style="display:flex;gap:10px;flex-wrap:wrap;border:0"><a class="btn" href="${waHref()}" target="_blank" rel="noopener">WhatsApp us</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DB.co.addr)}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+<div><div class="mapbox" id="mapBox"><svg viewBox="0 0 600 300" aria-hidden="true" style="width:100%;height:100%"><rect width="600" height="300" fill="#E4E8EE"/><path d="M0 210 C120 190 220 240 340 200 S520 150 600 170" stroke="#fff" stroke-width="14" fill="none"/><path d="M180 0 L240 300 M420 0 C400 120 450 200 430 300 M0 90 H600" stroke="#fff" stroke-width="9" fill="none"/><path d="M0 260 C150 250 300 290 600 260 V300 H0Z" fill="#BFD3E6"/><circle cx="300" cy="140" r="40" fill="#C9A15A" opacity=".2"/><path d="M300 98c-18 0-30 13-30 29 0 22 30 49 30 49s30-27 30-49c0-16-12-29-30-29z" fill="#172238"/><circle cx="300" cy="126" r="10" fill="#C9A15A"/></svg><div class="mapcap"><b>Panasapadu, Samalko Mandal, Kakinada</b><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm line" type="button" data-loadmap>Load live map</button><a class="btn sm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DB.co.addr)}" target="_blank" rel="noopener">Open in Google Maps</a></div></div></div><p class="note">Click "Load live map" to embed Google Maps or open directly in a new tab.</p>
+<div class="formbox"><h2 style="font-size:28px">Send a message</h2><form id="fContact" class="f" novalidate>${fld('name','Full name')}${fld('company','Company name','',false)}${fld('phone','Phone number','tel')}${fld('email','Email address','email')}${fld('msg','Message','area',true,'full')}<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="full"><button class="btn" type="submit">Send message</button></div></form><p class="note" style="margin-top:14px">Need a formal quotation? <a href="#quote">Request a quote</a> · Procurement team? <a href="#vendor">Business enquiry</a></p></div></div></div></section>`;
+function fld(n,l,t='text',req=true,cls='',opts){const id='f_'+n;const r=req?' required':'';let c;
+ if(t==='area')c=`<textarea id="${id}" name="${n}"${r}></textarea>`;else if(t==='select')c=`<select id="${id}" name="${n}"${r}><option value="">Select…</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;else c=`<input id="${id}" name="${n}" type="${t}"${r}>`;
+ return `<div class="${cls}"><label for="${id}">${l}${req?' *':''}</label>${c}<div class="err">${t==='email'?'Enter a valid email address':t==='tel'?'Enter a valid phone number':'This field is required'}</div></div>`}
+P.quote=()=>pageHero('Request a Quotation','Request a quotation','Share your project details and our team will review the requirement and respond with next steps.','earth')+`<section><div class="wrap"><div class="formbox"><form id="fQuote" class="f" novalidate>
+<fieldset><legend>Contact details</legend></fieldset>${fld('name','Full name')}${fld('company','Company name')}${fld('phone','Phone number','tel')}${fld('email','Email address','email')}
+<fieldset><legend>Project details</legend></fieldset>${fld('ptype','Project type','select',true,'',['Earthworks','Excavation','Mining','Infrastructure','Heavy Equipment Rental','Civil Contracting','Transportation & Logistics','Other'])}${fld('loc','Project location')}
+${fld('scope','Project scope','text',true,'full')}${fld('desc','Work description','area',true,'full')}${fld('qty','Estimated quantity','number',false)}${fld('unit','Measurement unit','select',false,'',['m³','tonnes','acres','hours','days','other'])}
+${fld('eqreq','Equipment requirements','text',false,'full')}${fld('start','Expected project start date','date',false)}${fld('timeline','Expected timeline','text',false)}${fld('extra','Additional requirements','area',false,'full')}
+<div class="full"><label for="f_files">File attachments</label><input id="f_files" name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg,.xlsx,.docx"><div class="note">Drawings, BOQ or site photos · PDF, JPG, PNG, DWG, XLSX, DOCX</div></div>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="full"><button class="btn" type="submit">Submit quotation request</button></div></form></div></div></section>`;
+P.vendor=()=>pageHero('Vendor Registration','Vendor registration & business enquiry','For government departments, EPC companies, industrial clients and corporate procurement teams.','road')+`<section><div class="wrap"><div class="formbox"><form id="fVendor" class="f" novalidate>
+${fld('company','Company name')}${fld('name','Contact person')}${fld('desig','Designation')}${fld('phone','Phone','tel')}${fld('email','Email','email')}${fld('cat','Business category','select',true,'',['Government Department','EPC Company','Industrial Client','Corporate Procurement','Other'])}
+${fld('addr','Company address','area',true,'full')}${fld('gstin','GSTIN (if applicable)','text',false)}${fld('req','Service requirements','text',true)}${fld('msg','Message','area',false,'full')}
+<div class="full"><label for="f_docs">Supporting documents</label><input id="f_docs" type="file" multiple></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="full"><button class="btn" type="submit">Submit registration</button></div></form></div></div></section>`;
+P.privacy=()=>pageHero('Privacy Policy','Privacy policy','How Nexus Enterprises handles information submitted through this website.','road')+`<section><div class="wrap prose"><p class="note">Draft for review by the company before publication.</p><h3>Information we collect</h3><p>Details you submit through contact, quotation and vendor forms, such as name, company, phone, email, project details and attachments.</p><h3>How we use it</h3><p>Only to respond to your enquiry, prepare quotations and manage business relationships. We do not sell personal information.</p><h3>Storage and security</h3><p>Submissions are stored in a secured database with access restricted to authorised staff.</p><h3>Your choices</h3><p>You may request correction or deletion of your information by writing to ${esc(DB.co.email)}.</p></div></section>`;
+P.terms=()=>pageHero('Terms & Conditions','Terms & conditions','Terms governing the use of this website.','road')+`<section><div class="wrap prose"><p class="note">Draft for review by the company before publication.</p><h3>Use of the website</h3><p>Content is provided for general information about Nexus Enterprises and its services.</p><h3>Quotations</h3><p>Submitting a request does not create a contract. Quotations are subject to site assessment and written confirmation.</p><h3>Intellectual property</h3><p>The Nexus Enterprises name, logo and website content may not be reused without permission.</p></div></section>`;
+
+/* ---------- forms ---------- */
+function bindForm(id,kind){const f=document.getElementById(id);if(!f)return;
+ f.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+  f.querySelectorAll('input,select,textarea').forEach(i=>{if(i.type==='file'||i.classList.contains('hp'))return;const w=i.closest('div');let v=i.value.trim(),bad=false;
+   if(i.required&&!v)bad=true;if(v&&i.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))bad=true;if(v&&i.type==='tel'&&!/^[+\d][\d\s-]{7,}$/.test(v))bad=true;
+   w.classList.toggle('bad',bad);if(bad)ok=false});
+  if(!ok){f.querySelector('.bad input,.bad select,.bad textarea')?.focus();return}
+  if(f.website.value)return; // honeypot
+  const d=Object.fromEntries(new FormData(f));delete d.website;delete d.files;
+  const files=[...f.querySelectorAll('input[type=file]')].flatMap(i=>[...i.files].map(x=>x.name));
+  const arr=kind==='quote'?DB.quotes:kind==='vendor'?DB.vendors:DB.enquiries;const rec={...d,files,status:'New',at:Date.now(),id:nextId(kind==='quote'?'QT':kind==='vendor'?'VR':'ENQ',arr),type:'Contact'};
+  arr.unshift(rec);logit(`New ${kind==='quote'?'quotation request':kind==='vendor'?'vendor registration':'enquiry'} ${rec.id}`);
+  f.outerHTML=`<div class="ok" role="status"><h3>Thank you — we have received your ${kind==='quote'?'quotation request':kind==='vendor'?'registration':'message'}.</h3><p style="margin:0">Reference: <b>${rec.id}</b>. Our team will contact you shortly. (Demo: open <a href="#admin">Admin</a> to see it.)</p></div>`})}
+
+/* ---------- modals (project details & gallery lightbox) ---------- */
+const md=document.getElementById('modal'),mdIn=document.getElementById('modalIn');
+const openMd=h=>{mdIn.innerHTML=h;md.classList.add('open');mdIn.querySelector('button')?.focus()};
+const closeMd=()=>{md.classList.remove('open')};
+md.addEventListener('click',e=>{if(e.target===md)closeMd()});
+function openProjModal(id){const p=DB.projects.find(x=>x.id===id);if(!p)return;
+ const art=ART[(SVC.find(s=>s.t===p.cat)||SVC[0]).art];
+ openMd(`<button class="btn sm line xbtn" data-mclose>Close</button><div style="height:260px">${p.imgs?.[0]?`<img src="${p.imgs[0]}" alt="${esc(p.title)}" style="width:100%;height:100%;object-fit:cover">`:art}</div><div style="padding:24px"><span class="badge ${p.status==='Completed'?'b-ok':p.status==='Ongoing'?'b-new':'b-warn'}">${esc(p.status)}</span><h2 style="font-size:28px;margin-top:10px">${esc(p.title)}</h2><p class="note">${esc(p.loc)} · ${esc(p.cat)}${p.client?' · Client: '+esc(p.client):''}</p><p><b>Scope:</b> ${esc(p.scope)}</p>${p.desc?`<p>${esc(p.desc)}</p>`:''}${p.imgs&&p.imgs.length>1?`<div class="grid" style="margin:14px 0">${p.imgs.slice(1).map(src=>`<img src="${src}" alt="" style="height:120px;width:100%;object-fit:cover;border-radius:4px">`).join('')}</div>`:''}<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#quote" data-ptype="${esc(SVC.find(s=>s.t===p.cat)?.s||'')}" data-mclose>Request similar project quote</a><button class="btn line" data-mclose>Close</button></div></div>`)}
+function openGalModal(idx){const L=galItems().filter(g=>gFilter==='All'||g.cat==='All'||g.cat===gFilter);const g=L[idx];if(!g)return;
+ openMd(`<button class="btn sm line xbtn" data-mclose>Close</button><div style="height:min(60vh,440px);background:#111827">${g.src?`<img src="${g.src}" alt="${esc(g.cap)}" style="width:100%;height:100%;object-fit:contain">`:ART[g.art]}</div><div style="padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div><b style="font-size:18px">${esc(g.cap)}</b><br><span class="note">${esc(g.cat)}</span></div><div style="display:flex;gap:8px"><button class="btn sm line" data-galnav="${(idx-1+L.length)%L.length}">‹ Prev</button><button class="btn sm line" data-galnav="${(idx+1)%L.length}">Next ›</button></div></div>`)}
+
+function openWorkModal(id){const t=DB.testimonials.find(x=>x.id===id);if(!t||!t.workImg)return;
+ openMd(`<button class="btn sm line xbtn" data-mclose>Close</button><div style="height:min(62vh,460px);background:#111827"><img src="${t.workImg}" alt="Site work for ${esc(t.company||t.name)}" style="width:100%;height:100%;object-fit:contain"></div><div style="padding:20px 24px"><span class="badge">${esc(t.cat)}</span><p style="margin:12px 0">“${esc(t.quote)}”</p><div class="t-author">${clientPhotoHtml(t,40)}<div><b>${esc(t.name)}</b><div class="note">${esc(t.role)}${t.company?' · '+esc(t.company):''}</div></div></div></div>`)}
+
+/* ---------- admin ---------- */
+let authed=false,aview='dashboard',aq='',afilter='';
+const badge=s=>`<span class="badge ${s==='New'?'b-new':['Approved','Closed','Quotation Sent'].includes(s)?'b-ok':s==='Rejected'?'b-no':'b-warn'}">${esc(s)}</span>`;
+const AV=[['dashboard','Dashboard'],['hero','Homepage Hero Slider'],['quotes','Quotation Requests'],['enquiries','Enquiries'],['vendors','Vendor Registrations'],['equipment','Manage Equipment'],['projects','Manage Projects'],['testimonials','Client Reviews'],['services','Manage Services'],['industries','Manage Industries'],['gallery','Manage Gallery'],['locations','Locations & Divisions'],['profile','Company Profile PDF'],['company','Company & Contact'],['seo','SEO Management'],['site','Website Settings'],['users','Users & Roles'],['backup','Backups & Maintenance']];
+function admin(){if(!authed)return `<div class="login"><div class="box"><svg style="width:90px;height:58px;margin-bottom:10px;background:var(--navy);border-radius:6px;padding:6px"><use href="#mark"/></svg><h2 style="font-size:26px">Admin sign in</h2><p class="note">Demo only — any email and password will sign in.</p><form id="fLogin" class="f" style="grid-template-columns:1fr" novalidate><div><label for="le">Email</label><input id="le" type="email" value="admin@nexusprojectsindia.com"></div><div><label for="lp">Password</label><input id="lp" type="password" value="demo-password"></div><button class="btn navy" type="submit">Sign in</button><a href="#home" class="note">← Back to website</a></form></div></div>`;
+ return `<div class="adm"><aside><div class="ab" style="display:flex;align-items:center;gap:8px;padding:8px 10px 16px;color:#fff"><svg style="width:52px;height:34px"><use href="#mark"/></svg><b style="font:800 15px Montserrat">NEXUS ADMIN</b></div>${AV.map(([k,l])=>`<a href="#admin" data-av="${k}" class="${k===aview?'on':''}">${l}</a>`).join('')}<a href="#home">← View website</a></aside>
+ <div><div class="top"><b style="font-size:17px">${AV.find(a=>a[0]===aview)[1]}</b><span class="note">Signed in as Administrator (Super Admin) · <a href="#admin" data-logout>Sign out</a></span></div><div class="body">${AP[aview]()}</div></div></div>`}
+const AP={};
+AP.dashboard=()=>`<p class="note">Demo data is persisted in browser storage (<code>${KEY}</code>).</p><div class="kpis">${[['Total enquiries',DB.enquiries.length+DB.quotes.length+DB.vendors.length],['New enquiries',[...DB.enquiries,...DB.quotes,...DB.vendors].filter(x=>x.status==='New').length],['Quotation requests',DB.quotes.length],['Vendor registrations',DB.vendors.length],['Published projects',DB.projects.filter(p=>p.pub).length],['Published reviews',DB.testimonials.filter(t=>t.pub).length],['Equipment records',DB.equipment.length]].map(([a,b])=>`<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join('')}</div>
+<div class="panel"><h3>Recent activity</h3><table><tbody>${DB.log.slice(0,10).map(l=>`<tr><td style="width:130px" class="note">${dt(l.at)}</td><td>${esc(l.t)}</td></tr>`).join('')}</tbody></table></div>
+<div class="panel"><h3>Latest quotation requests</h3>${recTable(DB.quotes.slice(0,5),'quotes')}</div>`;
+function recTable(L,kind){if(!L.length)return `<div class="empty">No records yet. New submissions from the website appear here.</div>`;
+ return `<table class="stack"><thead><tr><th>Ref</th><th>Name / company</th><th>${kind==='quotes'?'Project':'Contact'}</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody>${L.map(r=>`<tr><td><b>${esc(r.id)}</b></td><td>${esc(r.name)}<br><span class="note">${esc(r.company)}</span></td><td>${kind==='quotes'?esc(r.ptype)+'<br><span class="note">'+esc(r.loc)+'</span>':esc(r.phone)+'<br><span class="note">'+esc(r.email)+'</span>'}</td><td>${dt(r.at)}</td><td>${badge(r.status)}</td><td><button class="btn sm line" data-open="${kind}|${esc(r.id)}">Open</button></td></tr>`).join('')}</tbody></table>`}
+const listView=kind=>()=>{const L=DB[kind].filter(r=>(!afilter||r.status===afilter)&&JSON.stringify(r).toLowerCase().includes(aq.toLowerCase()));
+ return `<div class="tools"><input id="aq" type="search" placeholder="Search name, company, ref…" value="${esc(aq)}" aria-label="Search"><select id="af" aria-label="Filter by status"><option value="">All statuses</option>${STAT.map(s=>`<option ${s===afilter?'selected':''}>${s}</option>`).join('')}</select><button class="btn sm navy" data-csv="${kind}">Export CSV</button></div><div class="panel">${recTable(L,kind)}<p class="note" style="margin:12px 0 0">Showing ${L.length} of ${DB[kind].length}</p></div>`};
+AP.quotes=listView('quotes');AP.enquiries=listView('enquiries');AP.vendors=listView('vendors');
+const crud=(kind,fields,title)=>()=>`<div class="tools"><button class="btn navy sm" data-new="${kind}">+ Add ${title}</button></div><div class="panel">${DB[kind].length?`<table class="stack"><thead><tr>${fields.slice(0,3).map(f=>`<th>${f[1]}</th>`).join('')}<th>Published</th><th></th></tr></thead><tbody>${DB[kind].map(r=>`<tr>${fields.slice(0,3).map(f=>`<td>${esc(r[f[0]])||'<span class="note">—</span>'}</td>`).join('')}<td><button class="btn sm ${r.pub?'navy':'line'}" data-pub="${kind}|${r.id}">${r.pub?'Published':'Hidden'}</button></td><td style="white-space:nowrap"><button class="btn sm line" data-edit="${kind}|${r.id}">Edit</button> <button class="btn sm line" data-del="${kind}|${r.id}">Delete</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty">No ${title.toLowerCase()} records yet. Add your first one.</div>`}</div>`;
+const EQF=[['name','Equipment name'],['cat','Category','select',EQCAT],['model','Model'],['capacity','Capacity'],['specs','Specifications','area'],['desc','Description','area'],['avail','Availability status (only if maintained)','select',['','Available','On deployment','Under maintenance']]];
+const PRF=[['title','Project title'],['loc','Location'],['cat','Category','select',SVC.map(s=>s.t)],['status','Project status','select',['Ongoing','Completed','Upcoming']],['scope','Project scope'],['desc','Description','area'],['client','Client details (only if authorised)']];
+const INF=[['name','Industry name'],['desc','Description','area'],['icon','SVG icon path (24×24 viewBox)']];
+const TEF=[['name','Client name'],['company','Company'],['cat','Service / Sector','select',SVC.map(s=>s.t)],['role','Designation'],['rating','Rating (1–5)','select',['5','4','3','2','1']],['quote','Review / Testimonial','area']];
+AP.equipment=crud('equipment',EQF,'Equipment');AP.projects=crud('projects',PRF,'Project');AP.industries=crud('industries',INF,'Industry');AP.testimonials=crud('testimonials',TEF,'Review');
+AP.services=()=>`<div class="tools"><button class="btn navy sm" data-newsvc>+ Add service / division</button></div><div class="panel"><table class="stack"><thead><tr><th>Service</th><th>Scope items</th><th>Published</th></tr></thead><tbody>${SVC.map(s=>`<tr><td><b>${s.t}</b><br><span class="note">${s.d}</span></td><td>${s.scope.length}</td><td><button class="btn sm ${DB.svcPub[s.id]?'navy':'line'}" data-svc="${s.id}">${DB.svcPub[s.id]?'Published':'Hidden'}</button></td></tr>`).join('')}</tbody></table></div>`;
+AP.hero=()=>`<div class="panel"><p>Replace each illustrated slide with a licensed site photograph (landscape, compressed &amp; persisted in browser storage). Changes show on the homepage immediately.</p><table class="stack"><thead><tr><th>Slide</th><th>Headline</th><th>Photo</th></tr></thead><tbody>${SLIDES.map((x,i)=>`<tr><td><b>0${i+1}</b> ${x.k}</td><td>${x.h}</td><td><input type="file" accept="image/*" data-heroimg="${i}" aria-label="Photo for slide ${i+1}"> <div style="margin-top:6px">${DB.heroImg&&DB.heroImg[i]?`<span class="badge b-ok">Photo set</span> <button class="btn sm line" data-rshero="${i}">Reset</button>`:'<span class="badge">Illustration</span>'}</div></td></tr>`).join('')}</tbody></table></div>`;
+AP.locations=()=>`<div class="panel"><p>Add branches, yards, site offices or new business divisions. Locations appear on the Contact page.</p><form id="fLoc" class="f"><div><label for="ln">Name</label><input id="ln" name="name" required placeholder="e.g. Site office"></div><div><label for="la">Address</label><input id="la" name="addr" required></div><div class="full"><button class="btn navy sm">Add location</button></div></form>
+<table class="stack" style="margin-top:16px"><thead><tr><th>Name</th><th>Address</th><th></th></tr></thead><tbody>${(DB.locations||[]).map((l,i)=>`<tr><td><b>${esc(l.name)}</b></td><td>${esc(l.addr)}</td><td>${i?`<button class="btn sm line" data-delloc="${i}">Remove</button>`:'<span class="note">Primary</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+AP.profile=()=>`<div class="panel"><p>Upload the latest company profile PDF (up to ~2 MB for browser demo storage). Visitors download it from the Company Profile page; otherwise clicking Download PDF opens the print-ready PDF export.</p><label for="pp">Company profile PDF</label><input id="pp" type="file" accept="application/pdf" data-profpdf><p class="note" style="margin-top:10px">${DB.profileName?'Current file: '+esc(DB.profileName)+' <button class="btn sm line" data-clrpdf>Remove</button>':'No file uploaded — Download PDF exports the formatted profile page.'}</p></div>`;
+AP.backup=()=>`<div class="panel"><h3>Backups &amp; Reset</h3><p>Production: automatic daily database backups with 30-day retention, plus weekly off-site copies of uploaded files.</p><p class="note">Last demo snapshot: ${DB.lastBackup?dt(DB.lastBackup):'never'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn navy sm" data-backup>Download JSON snapshot</button><button class="btn line sm" data-resetdemo>Reset demo data</button></div> <span id="bkMsg" class="note"></span></div>
+<div class="panel"><h3>Maintenance &amp; support</h3><table><tbody><tr><th>SSL certificate</th><td><span class="badge b-ok">Active (auto-renew)</span></td></tr><tr><th>Hosting</th><td>Vercel · custom domain nexusprojectsindia.com</td></tr><tr><th>Google Search Console</th><td><span class="badge ${DB.site?.gscCode?'b-ok':'b-warn'}">${DB.site?.gscCode?'Verification code saved':'Awaiting verification'}</span></td></tr><tr><th>Maintenance mode</th><td><span class="badge ${DB.site?.maintMode==='On'?'b-warn':'b-ok'}">${esc(DB.site?.maintMode||'Off')}</span></td></tr></tbody></table></div>`;
+AP.gallery=()=>`<div class="panel"><p>Upload licensed site and machinery photographs for the Project Gallery. Assign a category and caption before or after uploading.</p><div class="f" style="margin-bottom:14px"><div><label for="gcat">Category for new uploads</label><select id="gcat"><option value="All">All</option>${SVC.map(s=>`<option value="${esc(s.s)}">${esc(s.s)}</option>`).join('')}</select></div><div><label for="gup">Upload images</label><input id="gup" type="file" accept="image/*" multiple></div></div><div id="gprev" class="grid" style="margin-top:16px">${(DB.galleryImgs||[]).map((g,i)=>`<div class="card"><img alt="${esc(g.cap)}" src="${g.src}" style="height:140px;width:100%;object-fit:cover"><div style="padding:10px"><input data-gcap="${i}" value="${esc(g.cap)}" aria-label="Caption" style="margin-bottom:6px;padding:6px 8px;font-size:13px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge">${esc(g.cat)}</span><button class="btn sm line" data-delgal="${i}">Remove</button></div></div></div>`).join('')}</div></div>`;
+AP.company=()=>`<div class="panel"><form id="fCo" class="f">${[['name','Company name'],['addr','Registered address'],['email','Email'],['web','Website'],['gstin','GSTIN']].map(([k,l])=>`<div class="${k==='addr'?'full':''}"><label for="co_${k}">${l}</label><input id="co_${k}" name="${k}" value="${esc(DB.co[k])}"></div>`).join('')}<div class="full"><label for="co_ph">Phone numbers (one per line)</label><textarea id="co_ph" name="phones">${esc(DB.co.phones.join('\n'))}</textarea></div><div class="full"><button class="btn navy">Save changes</button> <span id="coMsg" class="note"></span></div></form></div>`;
+AP.seo=()=>`<div class="panel"><p class="note">Leave blank to use the default title and description.</p><table class="stack"><thead><tr><th>Page</th><th>Meta title</th><th>Meta description</th></tr></thead><tbody>${Object.entries(DB.seo).map(([p,v])=>`<tr><td><b>${p}</b></td><td><input data-seo="${p}|title" value="${esc(v.title)}" aria-label="${p} title"></td><td><input data-seo="${p}|desc" value="${esc(v.desc)}" aria-label="${p} description"></td></tr>`).join('')}</tbody></table></div>`;
+AP.site=()=>`<div class="panel"><form id="fSite" class="f"><div><label for="s1">Google Analytics ID</label><input id="s1" name="gaId" value="${esc(DB.site?.gaId||'')}" placeholder="G-XXXXXXX"></div><div><label for="s2">Enquiry notification email</label><input id="s2" name="notifyEmail" value="${esc(DB.site?.notifyEmail||DB.co.email)}"></div><div><label for="s3">WhatsApp number</label><input id="s3" name="whatsapp" value="${esc(DB.site?.whatsapp||'+91 99489 22223')}"></div><div><label for="s5">Search Console verification code</label><input id="s5" name="gscCode" value="${esc(DB.site?.gscCode||'')}" placeholder="google-site-verification=…"></div><div><label for="s6">LinkedIn URL</label><input id="s6" name="linkedin" value="${esc(DB.site?.linkedin||'')}" placeholder="https://linkedin.com/company/…"></div><div><label for="s7">Facebook URL</label><input id="s7" name="facebook" value="${esc(DB.site?.facebook||'')}"></div><div><label for="s8">Instagram URL</label><input id="s8" name="instagram" value="${esc(DB.site?.instagram||'')}"></div><div><label for="s9">YouTube URL</label><input id="s9" name="youtube" value="${esc(DB.site?.youtube||'')}"></div><div><label for="s4">Maintenance mode</label><select id="s4" name="maintMode"><option ${DB.site?.maintMode!=='On'?'selected':''}>Off</option><option ${DB.site?.maintMode==='On'?'selected':''}>On</option></select></div><div class="full"><button class="btn navy" type="submit">Save settings</button> <span id="siteMsg" class="note"></span></div></form></div>`;
+AP.users=()=>`<div class="tools"><button class="btn navy sm" id="addUser">+ Invite user</button></div><div class="panel"><table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead><tbody>${DB.users.map((u,i)=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td><span class="badge">${esc(u.role)}</span></td><td>${i?`<button class="btn sm line" data-deluser="${i}">Remove</button>`:'<span class="note">Primary</span>'}</td></tr>`).join('')}</tbody></table><p class="note">Roles: Super Admin (all access) · Editor (content) · Sales (enquiries and quotations).</p></div>`;
+
+const dr=document.getElementById('drawer'),drIn=document.getElementById('drawerIn');
+const openDr=h=>{drIn.innerHTML=h;dr.classList.add('open');drIn.querySelector('button,input,select')?.focus()};
+const closeDr=()=>{dr.classList.remove('open')};
+dr.addEventListener('click',e=>{if(e.target===dr)closeDr()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDr();closeMd()}});
+document.addEventListener('keydown',e=>{if(!document.getElementById('hero')||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')heroGo(hIdx+1);if(e.key==='ArrowLeft')heroGo(hIdx-1)});
+document.addEventListener('mouseover',e=>{const h=e.target.closest('#hero .wrap');if(h&&!hPaused){clearTimeout(hTimer)}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('#hero .wrap')&&!e.relatedTarget?.closest?.('#hero .wrap'))heroArm()});
+function openRec(kind,id){const r=DB[kind].find(x=>x.id===id);const skip=['id','status','at','type','files'];
+ openDr(`<button class="btn sm line" data-close style="float:right">Close</button><h2 style="font-size:26px">${esc(r.id)}</h2><p class="note">Received ${dt(r.at)}</p><label for="rs">Status</label><select id="rs" data-rs="${kind}|${esc(r.id)}">${STAT.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select><table style="margin-top:18px"><tbody>${Object.entries(r).filter(([k,v])=>!skip.includes(k)&&v).map(([k,v])=>`<tr><th style="width:150px">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}${r.files&&r.files.length?`<tr><th>Attachments</th><td>${r.files.map(esc).join('<br>')}</td></tr>`:''}</tbody></table>`)}
+function openEdit(kind,id){const F=kind==='equipment'?EQF:kind==='projects'?PRF:kind==='testimonials'?TEF:INF;const r=id?DB[kind].find(x=>x.id===id):{};const label=kind==='equipment'?'equipment':kind==='projects'?'project':kind==='testimonials'?'review':'industry';
+ openDr(`<button class="btn sm line" data-close style="float:right">Close</button><h2 style="font-size:26px">${id?'Edit':'Add'} ${label}</h2><form id="fEdit" class="f" style="grid-template-columns:1fr" data-k="${kind}" data-id="${id||''}">${F.map(([k,l,t,o])=>`<div><label for="e_${k}">${l}</label>${t==='select'?`<select id="e_${k}" name="${k}">${o.map(x=>`<option ${r[k]===x?'selected':''}>${x}</option>`).join('')}</select>`:t==='area'?`<textarea id="e_${k}" name="${k}">${esc(r[k])}</textarea>`:`<input id="e_${k}" name="${k}" value="${esc(r[k])}" ${k==='name'||k==='title'?'required':''}>`}</div>`).join('')}${kind==='testimonials'?`<div><label for="e_tphoto">Client small photo (optional)</label><input id="e_tphoto" type="file" accept="image/*">${r.photo?`<div style="display:flex;align-items:center;gap:10px;margin-top:8px"><img src="${r.photo}" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover"><button type="button" class="btn sm line" data-rmtimg="${id}|photo">Remove</button></div>`:''}</div><div><label for="e_twork">Site / work photo (optional)</label><input id="e_twork" type="file" accept="image/*">${r.workImg?`<div style="display:flex;align-items:center;gap:10px;margin-top:8px"><img src="${r.workImg}" alt="" style="width:84px;height:56px;border-radius:4px;object-fit:cover"><button type="button" class="btn sm line" data-rmtimg="${id}|workImg">Remove</button></div>`:''}</div>`:kind!=='industries'?`<div><label for="e_img">Photographs</label><input id="e_img" type="file" accept="image/*" multiple>${r.imgs?.length?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${r.imgs.map((s,ix)=>`<div style="position:relative"><img src="${s}" alt="" style="width:72px;height:54px;object-fit:cover;border-radius:4px"><button type="button" class="btn sm line" style="padding:0 6px;min-height:24px;font-size:11px;margin-top:4px" data-rmimg="${kind}|${id}|${ix}">Remove</button></div>`).join('')}</div>`:''}</div>`:''}<button class="btn navy">Save</button></form>`)}
+function confirmDel(kind,id){openDr(`<h2 style="font-size:24px">Delete this record?</h2><p>This removes it from the website and cannot be undone.</p><button class="btn" data-dodel="${kind}|${id}">Delete</button> <button class="btn line" data-close>Cancel</button>`)}
+
+/* ---------- router ---------- */
+const hdr=document.getElementById('hdr'),ftr=document.getElementById('ftr');
+function render(){let h=location.hash.slice(1)||'home';if(!P[h]&&h!=='admin')h='home';
+ const isA=h==='admin';hdr.style.display=ftr.style.display=document.getElementById('fab').style.display=isA?'none':'';
+ document.getElementById('maintBanner').innerHTML=(!isA&&DB.site?.maintMode==='On')?`<div class="maint-bar">Scheduled maintenance mode is active — visitors see this notice. <a href="#admin" style="text-decoration:underline;color:#fff">Manage in Admin</a></div>`:'';
+ app.innerHTML=isA?admin():P[h]();
+ document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.n===h));
+ document.getElementById('mnav').classList.remove('open');
+ const seo=DB.seo[h];document.title=(seo&&seo.title)||(isA?'Admin — Nexus Enterprises':(document.querySelector('#app h1')?.textContent||'Nexus Enterprises')+' | Nexus Enterprises');
+ let mdEl=document.querySelector('meta[name="description"]');if(!mdEl){mdEl=document.createElement('meta');mdEl.name='description';document.head.appendChild(mdEl)}
+ mdEl.content=(seo&&seo.desc)||'Nexus Enterprises — Earthworks, Infrastructure, Mining Support & Heavy Equipment Solutions.';
+ eqList();bindForm('fContact','enquiry');bindForm('fQuote','quote');bindForm('fVendor','vendor');
+ if(pendingType){const s=document.getElementById('f_ptype');if(s){const m={'Earthworks':'Earthworks','Infrastructure':'Infrastructure','Heavy Equipment':'Heavy Equipment Rental','Mining':'Mining','Project Contracting':'Civil Contracting','Transportation & Logistics':'Transportation & Logistics'};s.value=m[pendingType]||''}pendingType=null}
+ if(pendingEq){const s=document.getElementById('f_eqreq');if(s)s.value=pendingEq;pendingEq=null}
+ if(!isA)window.scrollTo(0,0);
+ if(pendingReview){pendingReview=false;setTimeout(()=>document.getElementById('revFormBox')?.scrollIntoView({behavior:'smooth'}),80)}
+ hPaused=false;hIdx=0;if(h==='home')heroGo(0);else clearTimeout(hTimer);hdrState()}
+let pendingType=null,pendingEq=null,pendingReview=false;
+function hdrState(){hdr.classList.toggle('over',!!document.getElementById('hero')&&scrollY<40)}
+addEventListener('scroll',hdrState,{passive:true});
+addEventListener('hashchange',render);
+
+function exportCsv(kind){
+ const rows=DB[kind];if(!rows.length)return;
+ const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];
+ const cell=v=>`"${String(Array.isArray(v)?v.join('; '):v??'').replace(/"/g,'""')}"`;
+ const csv=[keys.map(cell).join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`nexus-${kind}.csv`;a.click();
+}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-workimg],[data-rmtimg],[data-tpick],[data-tstep],[data-rcat],[data-writerev],[data-proj],[data-gal],[data-galnav],[data-mclose],[data-loadmap],[data-csv],[data-rshero],[data-clrpdf],[data-delgal],[data-deluser],[data-rmimg],[data-resetdemo],[data-gcat],[data-dlprof],[data-delloc],[data-backup],[data-newsvc],[data-slide],[data-step],[data-pp],[data-cat],[data-pcat],[data-av],[data-logout],[data-open],[data-new],[data-edit],[data-del],[data-dodel],[data-pub],[data-svc],[data-close],[data-ptype],[data-eq],#burger,#addUser');if(!t)return;
+ const d=t.dataset;
+ if(d.workimg){openWorkModal(d.workimg);return}
+ if(d.rmtimg){const[id,fldKey]=d.rmtimg.split('|');const r=DB.testimonials.find(x=>x.id===id);if(r){r[fldKey]='';save();openEdit('testimonials',id)}return}
+ if(d.slide){heroGo(+d.slide);return}if(d.step){heroGo(hIdx+(+d.step));return}if(d.pp!==undefined){hPaused=!hPaused;t.textContent=hPaused?'▶':'❚❚';t.setAttribute('aria-label',hPaused?'Play slideshow':'Pause slideshow');heroGo(hIdx);return}
+ if(d.proj){openProjModal(d.proj);return}
+ if(d.gal!==undefined){openGalModal(+d.gal);return}
+ if(d.galnav!==undefined){openGalModal(+d.galnav);return}
+ if(d.mclose!==undefined){closeMd();return}
+ if(d.loadmap!==undefined){const box=document.getElementById('mapBox');if(box)box.innerHTML=`<iframe title="Nexus Enterprises location map" style="border:0;width:100%;height:100%" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(DB.co.addr)}&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>`;return}
+ if(d.csv){exportCsv(d.csv);return}
+ if(d.rshero!==undefined){DB.heroImg[+d.rshero]=null;save();render();return}
+ if(d.clrpdf!==undefined){DB.profileName='';DB.profilePdfData='';save();render();return}
+ if(d.delgal!==undefined){DB.galleryImgs.splice(+d.delgal,1);save();render();return}
+ if(d.deluser!==undefined){DB.users.splice(+d.deluser,1);logit('User removed');render();return}
+ if(d.rmimg){const[k,id,ix]=d.rmimg.split('|');const r=DB[k].find(x=>x.id===id);if(r&&r.imgs){r.imgs.splice(+ix,1);save();openEdit(k,id)}return}
+ if(d.resetdemo!==undefined){localStorage.removeItem(KEY);DB=seed();save();render();return}
+ if(d.gcat){gFilter=d.gcat;render();return}
+ if(d.dlprof!==undefined){
+  if(DB.profilePdfData){const a=document.createElement('a');a.href=DB.profilePdfData;a.download=DB.profileName||'Nexus-Company-Profile.pdf';a.click();document.getElementById('dlnote').textContent='Downloading '+DB.profileName;}
+  else{document.getElementById('dlnote').textContent='Opening print / Save as PDF dialog…';setTimeout(()=>window.print(),80)}
+  return}
+ if(d.delloc){DB.locations.splice(+d.delloc,1);logit('Location removed');render();return}
+ if(d.backup!==undefined){DB.lastBackup=Date.now();save();const j=JSON.stringify({...DB,heroImg:[],galleryImgs:[],profilePdfData:''},null,1);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download=`nexus-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();document.getElementById('bkMsg').textContent='Snapshot downloaded.';return}
+ if(d.newsvc!==undefined){openDr(`<button class="btn sm line" data-close style="float:right">Close</button><h2 style="font-size:24px">Add service / division</h2><form id="fSvc" class="f" style="grid-template-columns:1fr"><div><label for="sv1">Service name</label><input id="sv1" name="t" required></div><div><label for="sv2">Short label</label><input id="sv2" name="s" required></div><div><label for="sv3">Summary</label><textarea id="sv3" name="d" required></textarea></div><div><label for="sv4">Scope items (one per line)</label><textarea id="sv4" name="scope"></textarea></div><div><label for="sv5">Illustration</label><select id="sv5" name="art"><option value="earth">Earthworks</option><option value="road">Road</option><option value="fleet">Fleet</option><option value="mine">Mine</option><option value="build">Construction</option><option value="haul">Haulage</option><option value="crusher">Crusher</option></select></div><button class="btn navy">Add service</button></form>`);return}
+ if(t.id==='burger'){const m=document.getElementById('mnav');m.classList.toggle('open');t.setAttribute('aria-expanded',m.classList.contains('open'));return}
+ if(d.cat){eqFilter=d.cat;document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat===eqFilter));eqList();return}
+ if(d.pcat){prFilter=d.pcat;render();return}
+ if(d.tpick!==undefined){testiPick(+d.tpick);return}
+ if(d.tstep){testiPick(tIdx+(+d.tstep));return}
+ if(d.rcat){rFilter=d.rcat;render();return}
+ if(d.writerev!==undefined){pendingReview=true;return}
+ if(d.ptype){pendingType=d.ptype;return}if(d.eq){pendingEq=d.eq;return}
+ if(d.close!==undefined){closeDr();return}
+ if(d.av){e.preventDefault();aview=d.av;aq='';afilter='';render();return}
+ if(d.logout!==undefined){e.preventDefault();authed=false;render();return}
+ if(d.open){const[k,i]=d.open.split('|');openRec(k,i);return}
+ if(d.new){openEdit(d.new);return}
+ if(d.edit){const[k,i]=d.edit.split('|');openEdit(k,i);return}
+ if(d.del){const[k,i]=d.del.split('|');confirmDel(k,i);return}
+ if(d.dodel){const[k,i]=d.dodel.split('|');DB[k]=DB[k].filter(x=>x.id!==i);logit(`Deleted ${k} record`);closeDr();render();return}
+ if(d.pub){const[k,i]=d.pub.split('|');const r=DB[k].find(x=>x.id===i);r.pub=!r.pub;logit(`${r.name||r.title} ${r.pub?'published':'unpublished'}`);render();return}
+ if(d.svc){DB.svcPub[d.svc]=!DB.svcPub[d.svc];save();refreshNav();render();return}
+ if(t.id==='addUser'){openDr(`<button class="btn sm line" data-close style="float:right">Close</button><h2 style="font-size:24px">Invite user</h2><form id="fUser" class="f" style="grid-template-columns:1fr"><div><label for="un">Name</label><input id="un" name="name" required></div><div><label for="ue">Email</label><input id="ue" name="email" type="email" required></div><div><label for="ur">Role</label><select id="ur" name="role"><option>Editor</option><option>Sales</option><option>Super Admin</option></select></div><button class="btn navy">Send invite</button></form>`)}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-proj],[data-gal],[data-workimg]')){e.preventDefault();e.target.click()}});
+document.addEventListener('submit',async e=>{const f=e.target;
+ if(f.id==='fLogin'){e.preventDefault();authed=true;aview='dashboard';render()}
+ if(f.id==='fEdit'){e.preventDefault();const k=f.dataset.k,id=f.dataset.id;const v=Object.fromEntries(new FormData(f));if(!(v.name||v.title)){f.querySelector('[required]').focus();return}
+  if(k==='testimonials'){
+   const pf=document.getElementById('e_tphoto')?.files?.[0];const wf=document.getElementById('e_twork')?.files?.[0];
+   const photo=pf?await readImg(pf,320):undefined;const workImg=wf?await readImg(wf,1200):undefined;
+   if(id){const r=DB.testimonials.find(x=>x.id===id);Object.assign(r,v);if(photo!==undefined)r.photo=photo;if(workImg!==undefined)r.workImg=workImg}
+   else DB.testimonials.unshift({...v,id:'tm'+Date.now(),pub:true,at:Date.now(),photo:photo||'',workImg:workImg||''});
+  }else{
+   const fi=document.getElementById('e_img');let newImgs=[];
+   if(fi&&fi.files.length){newImgs=await Promise.all([...fi.files].map(x=>readImg(x,1200)))}
+   if(id){const r=DB[k].find(x=>x.id===id);Object.assign(r,v);if(newImgs.length)r.imgs=[...(r.imgs||[]),...newImgs]}
+   else DB[k].unshift({...v,id:(k==='equipment'?'eq':k==='projects'?'pr':'ind')+Date.now(),pub:true,at:Date.now(),imgs:newImgs});
+  }
+  logit(`${id?'Updated':'Added'} ${k}: ${v.name||v.title}`);closeDr();render()}
+ if(f.id==='fReview'){e.preventDefault();let ok=true;
+  f.querySelectorAll('input,select,textarea').forEach(i=>{if(i.type==='file'||i.classList.contains('hp'))return;const w=i.closest('div');const bad=i.required&&!i.value.trim();w.classList.toggle('bad',bad);if(bad)ok=false});
+  if(!ok){f.querySelector('.bad input,.bad select,.bad textarea')?.focus();return}
+  if(f.website.value)return;
+  const v=Object.fromEntries(new FormData(f));delete v.website;
+  const pf=document.getElementById('rev_photo')?.files?.[0];const wf=document.getElementById('rev_work')?.files?.[0];
+  const photo=pf?await readImg(pf,320):'';const workImg=wf?await readImg(wf,1200):'';
+  DB.testimonials.unshift({...v,id:'tm'+Date.now(),pub:false,at:Date.now(),photo,workImg});
+  logit('New client review submitted by '+v.name);
+  f.outerHTML=`<div class="ok" role="status"><h3>Thank you — your review has been submitted.</h3><p style="margin:0">It is awaiting moderation in <a href="#admin">Admin → Client Reviews</a> before appearing publicly.</p></div>`;return}
+ if(f.id==='fCo'){e.preventDefault();const v=Object.fromEntries(new FormData(f));DB.co={...DB.co,...v,phones:v.phones.split('\n').map(s=>s.trim()).filter(Boolean)};logit('Company information updated');document.getElementById('coMsg').textContent='Saved.';refreshNav()}
+ if(f.id==='fSite'){e.preventDefault();const v=Object.fromEntries(new FormData(f));DB.site={...DB.site,...v};logit('Website settings updated');document.getElementById('siteMsg').textContent='Saved.';footer()}
+ if(f.id==='fLoc'){e.preventDefault();const v=Object.fromEntries(new FormData(f));DB.locations=DB.locations||[];DB.locations.push(v);logit('Location added: '+v.name);render()}
+ if(f.id==='fSvc'){e.preventDefault();const v=Object.fromEntries(new FormData(f));const sv={id:'svc-'+v.s.toLowerCase().replace(/[^a-z0-9]+/g,'-'),t:v.t,s:v.s,d:v.d,art:v.art,scope:v.scope.split('\n').map(x=>x.trim()).filter(Boolean),eq:[]};DB.extraSvc=(DB.extraSvc||[]).concat(sv);addSvc(sv);logit('Service added: '+v.t);closeDr();render()}
+ if(f.id==='fUser'){e.preventDefault();const v=Object.fromEntries(new FormData(f));DB.users.push(v);logit('Invited user '+v.email);closeDr();render()}
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='eqq'){eqQ=t.value;eqList()}
+ if(t.id==='aq'){aq=t.value;const pos=t.selectionStart;render();const n=document.getElementById('aq');n.focus();n.setSelectionRange(pos,pos)}
+ if(t.dataset.seo){const[p,f]=t.dataset.seo.split('|');DB.seo[p][f]=t.value;save()}
+ if(t.dataset.gcap!==undefined){DB.galleryImgs[+t.dataset.gcap].cap=t.value;save()}
+});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='af'){afilter=t.value;render()}
+ if(t.dataset.rs){const[k,i]=t.dataset.rs.split('|');const r=DB[k].find(x=>x.id===i);r.status=t.value;logit(`${i} marked ${t.value}`);render();openRec(k,i)}
+ if(t.dataset.profpdf!==undefined&&t.files[0]){const f=t.files[0];DB.profileName=f.name;DB.profilePdfData=f.size<2200000?await readDataUrl(f):'';logit('Company profile PDF updated');render()}
+ if(t.dataset.heroimg){const i=+t.dataset.heroimg;const f=t.files[0];if(f){DB.heroImg=DB.heroImg||[];DB.heroImg[i]=await readImg(f,1600);logit('Hero slide '+(i+1)+' photo updated');render()}}
+ if(t.id==='gup'&&t.files.length){const cat=document.getElementById('gcat')?.value||'All';const items=await Promise.all([...t.files].map(async f=>({src:await readImg(f,1200),cap:f.name.replace(/\.[^.]+$/,''),cat})));DB.galleryImgs=items.concat(DB.galleryImgs||[]);logit(t.files.length+' gallery photo(s) uploaded');render()}
+});
+
+/* ---------- shell ---------- */
+function footer(){
+ const vis=pubSvc();
+ document.getElementById('fsvc').innerHTML=vis.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('');
+ document.getElementById('fct').innerHTML=`<p style="margin:0 0 10px">${esc(DB.co.addr)}</p>${DB.co.phones.map(p=>`<a href="tel:${p.replace(/\s/g,'')}">${esc(p)}</a>`).join('')}<a href="mailto:${esc(DB.co.email)}">${esc(DB.co.email)}</a><p style="margin:10px 0 0">GSTIN: ${esc(DB.co.gstin)}</p>`;
+ const st=DB.site||{};
+ const socLink=(url,lbl,txt)=>url?`<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${lbl}">${txt}</a>`:`<a href="#contact" aria-label="${lbl}">${txt}</a>`;
+ document.getElementById('fsoc').innerHTML=socLink(st.linkedin,'LinkedIn','in')+socLink(st.facebook,'Facebook','f')+socLink(st.instagram,'Instagram','ig')+socLink(st.youtube,'YouTube','▶');
+ document.getElementById('fabWa').href=waHref();
+ const ph=(DB.co.phones[0]||'+919948922223').replace(/\s/g,'');
+ const fc=document.getElementById('fabCall');fc.href='tel:'+ph;fc.setAttribute('aria-label','Call '+(DB.co.phones[0]||'+91 99489 22223'));
+}
+document.getElementById('yr').textContent=new Date().getFullYear();
+(DB.extraSvc||[]).forEach(addSvc);
+refreshNav();render();
+}
+</script>
+</body>
+</html>
