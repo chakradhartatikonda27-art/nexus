@@ -129,15 +129,15 @@ footer .base{border-top:1px solid rgba(185,193,204,.15);margin-top:44px;padding-
 
 <!-- page styles -->
 <style>
-.hero{position:relative;background:#0B1220;color:#fff;padding:0;overflow:hidden;height:min(100svh,860px);min-height:640px;margin-top:-72px}
+.hero{position:relative;background:#0B1220;color:#fff;padding:0;overflow:hidden;height:min(100svh,860px);min-height:660px;margin-top:-72px}
 .hero .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 1.1s}
 .hero .slide.on{opacity:1;visibility:visible}
 .hero .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
 .hero .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.9) 0%,rgba(11,18,32,.62) 48%,rgba(11,18,32,.25) 100%),linear-gradient(0deg,rgba(11,18,32,.75) 0%,transparent 40%)}
 .hero .slide.on .scene{animation:kb 9s ease-out forwards}@keyframes kb{to{transform:scale(1.1)}}
-.hero .slide .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:88px;padding-bottom:120px}
+.hero .slide .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:safe center;padding-top:108px;padding-bottom:112px}
 .hero .kick{display:inline-flex;align-items:center;gap:12px;color:#D8C29E;font-weight:600;font-size:15px;margin-bottom:18px}.hero .kick::before{content:"";width:36px;height:2px;background:var(--bronze)}
-.hero h1{max-width:13ch;font-size:clamp(36px,6.4vw,82px);margin-bottom:22px}.hero .slide:first-of-type h1{max-width:17ch;font-size:clamp(32px,5.2vw,68px)}
+.hero h1{max-width:13ch;font-size:clamp(36px,6.4vw,82px);margin-bottom:22px}.hero .slide:first-of-type h1{max-width:17ch;font-size:clamp(32px,5vw,64px)}
 .hero p{font-size:clamp(15px,1.6vw,19px);color:#D3D9E1;max-width:52ch}
 .hero .slide.on .kick,.hero .slide.on h1,.hero .slide.on p,.hero .slide.on .cta{animation:up .9s .25s both}.hero .slide.on h1{animation-delay:.35s}.hero .slide.on p{animation-delay:.5s}.hero .slide.on .cta{animation-delay:.65s}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -284,12 +284,12 @@ const ico=(k,s=20,c='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- state (demo store) ---------- */
-const KEY='nexus-demo-v3';
+const KEY='nexus-demo-v4';
 let DB;
 const HERO_PHOTOS=[
  'https://images.unsplash.com/photo-1764422743505-97c9ea0e43f2?auto=format&fit=crop&w=1800&q=80',
- 'https://images.unsplash.com/photo-1784454936344-e310462059b8?auto=format&fit=crop&w=1800&q=80',
  'https://images.unsplash.com/photo-1768085091650-e8e89ef57b76?auto=format&fit=crop&w=1800&q=80',
+ 'https://images.unsplash.com/photo-1784454936344-e310462059b8?auto=format&fit=crop&w=1800&q=80',
  'https://images.unsplash.com/photo-1565862452829-e33c0b781ea3?auto=format&fit=crop&w=1800&q=80'
 ];
 const PHOTO={
@@ -396,6 +396,20 @@ const SLIDES=[{tab:`Nexus Enterprises`,k:`Earthworks | Infrastructure | Mining`,
 <ellipse cx="1030" cy="700" rx="260" ry="70" fill="url(#a3)"/><ellipse cx="560" cy="640" rx="200" ry="50" fill="url(#a3)"/>
 <use href="#truck" x="377" y="587" width="200" height="92" fill="#C9A15A" opacity="0.55"/><use href="#truck" x="380" y="590" width="200" height="92" fill="#121826"/><use href="#exc" x="877" y="617" width="330" height="165" fill="#C9A15A" opacity="0.55"/><use href="#exc" x="880" y="620" width="330" height="165" fill="#111723"/><use href="#truck" x="1147" y="697" width="330" height="150" fill="#C9A15A" opacity="0.55"/><use href="#truck" x="1150" y="700" width="330" height="150" fill="#0E1420"/>
 <ellipse cx="1300" cy="840" rx="320" ry="60" fill="url(#a3)"/>
+<rect width="1600" height="900" fill="url(#heroFade)"/></svg>`},{k:`Earthworks &amp; excavation`,h:`Moving earth at scale.`,p:`Bulk earthwork, rock excavation, cutting and filling, executed with planned machinery and site control.`,to:`earthworks-excavation`,svg:`<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs>
+<linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121B2E"/><stop offset=".55" stop-color="#2B3550"/><stop offset=".85" stop-color="#6B5A47"/><stop offset="1" stop-color="#8E7352"/></linearGradient>
+<radialGradient id="c2" cx=".35" cy=".72" r=".5"><stop offset="0" stop-color="#D9AE72" stop-opacity=".5"/><stop offset="1" stop-color="#D9AE72" stop-opacity="0"/></radialGradient>
+<radialGradient id="c3"><stop offset="0" stop-color="#BFA78A" stop-opacity=".55"/><stop offset="1" stop-color="#BFA78A" stop-opacity="0"/></radialGradient>
+<linearGradient id="c4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A4C3F"/><stop offset="1" stop-color="#211D19"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#c1)"/><rect width="1600" height="900" fill="url(#c2)"/>
+<path d="M0 600 L180 560 L360 585 L560 545 L760 580 L980 540 L1200 575 L1400 545 L1600 570 V900 H0Z" fill="#283147"/>
+<path d="M0 720 Q400 650 800 690 T1600 680 V900 H0Z" fill="url(#c4)"/>
+<path d="M520 720 Q700 520 900 720Z" fill="#6E5B49"/><path d="M560 712 Q700 560 860 712" fill="none" stroke="#D4A86A" stroke-opacity=".45" stroke-width="3"/>
+<ellipse cx="760" cy="690" rx="300" ry="70" fill="url(#c3)"/>
+<use href="#exc" x="817" y="467" width="620" height="310" fill="#C9A15A" opacity="0.55"/><use href="#exc" x="820" y="470" width="620" height="310" fill="#0F1522"/>
+<use href="#truck" x="1237" y="597" width="420" height="190" fill="#C9A15A" opacity="0.55"/><use href="#truck" x="1240" y="600" width="420" height="190" fill="#0C111C"/>
+<g fill="#6E5B49"><circle cx="1399" cy="633" r="5"/><circle cx="1381" cy="612" r="6"/><circle cx="1327" cy="626" r="3"/><circle cx="1360" cy="628" r="5"/><circle cx="1319" cy="615" r="6"/><circle cx="1319" cy="613" r="5"/><circle cx="1325" cy="609" r="5"/><circle cx="1328" cy="616" r="4"/><circle cx="1369" cy="614" r="3"/><circle cx="1360" cy="631" r="4"/><circle cx="1395" cy="614" r="4"/><circle cx="1400" cy="627" r="6"/><circle cx="1353" cy="626" r="4"/><circle cx="1355" cy="620" r="3"/><circle cx="1356" cy="601" r="5"/><circle cx="1380" cy="629" r="6"/></g>
+<ellipse cx="1400" cy="640" rx="240" ry="60" fill="url(#c3)"/>
 <rect width="1600" height="900" fill="url(#heroFade)"/></svg>`},{k:`Infrastructure projects`,h:`Roads, highways and industrial corridors.`,p:`Road formation, embankments, drainage and site development for highways and industrial corridors.`,to:`infrastructure-projects`,svg:`<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs>
 <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05080F"/><stop offset=".55" stop-color="#101A2E"/><stop offset="1" stop-color="#253350"/></linearGradient>
 <radialGradient id="b2"><stop offset="0" stop-color="#FFE7B8" stop-opacity=".9"/><stop offset=".25" stop-color="#F6D49A" stop-opacity=".35"/><stop offset="1" stop-color="#F6D49A" stop-opacity="0"/></radialGradient>
@@ -414,20 +428,6 @@ const SLIDES=[{tab:`Nexus Enterprises`,k:`Earthworks | Infrastructure | Mining`,
 <path d="M1065 735 L620 690 L630 790Z" fill="url(#b4)" transform="scale(-1 1) translate(-2130 0)"/>
 <use href="#dozer" x="977" y="647" width="330" height="165" fill="#F6D49A" opacity="0.45"/><use href="#dozer" x="980" y="650" width="330" height="165" fill="#0C111C"/>
 <use href="#truck" x="557" y="557" width="190" height="86" fill="#F6D49A" opacity="0.35"/><use href="#truck" x="560" y="560" width="190" height="86" fill="#0C111C"/>
-<rect width="1600" height="900" fill="url(#heroFade)"/></svg>`},{k:`Earthworks &amp; excavation`,h:`Moving earth at scale.`,p:`Bulk earthwork, rock excavation, cutting and filling, executed with planned machinery and site control.`,to:`earthworks-excavation`,svg:`<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs>
-<linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121B2E"/><stop offset=".55" stop-color="#2B3550"/><stop offset=".85" stop-color="#6B5A47"/><stop offset="1" stop-color="#8E7352"/></linearGradient>
-<radialGradient id="c2" cx=".35" cy=".72" r=".5"><stop offset="0" stop-color="#D9AE72" stop-opacity=".5"/><stop offset="1" stop-color="#D9AE72" stop-opacity="0"/></radialGradient>
-<radialGradient id="c3"><stop offset="0" stop-color="#BFA78A" stop-opacity=".55"/><stop offset="1" stop-color="#BFA78A" stop-opacity="0"/></radialGradient>
-<linearGradient id="c4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A4C3F"/><stop offset="1" stop-color="#211D19"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#c1)"/><rect width="1600" height="900" fill="url(#c2)"/>
-<path d="M0 600 L180 560 L360 585 L560 545 L760 580 L980 540 L1200 575 L1400 545 L1600 570 V900 H0Z" fill="#283147"/>
-<path d="M0 720 Q400 650 800 690 T1600 680 V900 H0Z" fill="url(#c4)"/>
-<path d="M520 720 Q700 520 900 720Z" fill="#6E5B49"/><path d="M560 712 Q700 560 860 712" fill="none" stroke="#D4A86A" stroke-opacity=".45" stroke-width="3"/>
-<ellipse cx="760" cy="690" rx="300" ry="70" fill="url(#c3)"/>
-<use href="#exc" x="817" y="467" width="620" height="310" fill="#C9A15A" opacity="0.55"/><use href="#exc" x="820" y="470" width="620" height="310" fill="#0F1522"/>
-<use href="#truck" x="1237" y="597" width="420" height="190" fill="#C9A15A" opacity="0.55"/><use href="#truck" x="1240" y="600" width="420" height="190" fill="#0C111C"/>
-<g fill="#6E5B49"><circle cx="1399" cy="633" r="5"/><circle cx="1381" cy="612" r="6"/><circle cx="1327" cy="626" r="3"/><circle cx="1360" cy="628" r="5"/><circle cx="1319" cy="615" r="6"/><circle cx="1319" cy="613" r="5"/><circle cx="1325" cy="609" r="5"/><circle cx="1328" cy="616" r="4"/><circle cx="1369" cy="614" r="3"/><circle cx="1360" cy="631" r="4"/><circle cx="1395" cy="614" r="4"/><circle cx="1400" cy="627" r="6"/><circle cx="1353" cy="626" r="4"/><circle cx="1355" cy="620" r="3"/><circle cx="1356" cy="601" r="5"/><circle cx="1380" cy="629" r="6"/></g>
-<ellipse cx="1400" cy="640" rx="240" ry="60" fill="url(#c3)"/>
 <rect width="1600" height="900" fill="url(#heroFade)"/></svg>`},{k:`Project execution &amp; contracting`,h:`Turnkey project execution.`,p:`Turnkey civil and industrial contracting, from mobilisation to handover, with one accountable team.`,to:`project-execution`,svg:`<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs>
 <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1220"/><stop offset=".6" stop-color="#1F2C48"/><stop offset="1" stop-color="#4C4A55"/></linearGradient>
 <radialGradient id="d2" cx=".8" cy=".75" r=".45"><stop offset="0" stop-color="#C9A15A" stop-opacity=".35"/><stop offset="1" stop-color="#C9A15A" stop-opacity="0"/></radialGradient></defs>
